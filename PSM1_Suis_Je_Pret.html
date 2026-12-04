@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suis-je prêt pour le PSM I ? · Auto-diagnostic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#0f2a26; --teal:#0b6e63; --teal-soft:#e3f0ec; --amber:#e9a92c; --amber-soft:#fdf3dc;
+ --bg:#f5f8f7; --surface:#ffffff; --line:#d3e1dd; --muted:#5d716c; --on-accent:#ffffff;
+ --ok:#1e7b4a; --ok-soft:#e4f3ea; --bad:#b83a2e; --bad-soft:#fbe9e6; --warn:#9a6200; --warn-soft:#fdf0d8;
+ --display:"Source Serif 4", Georgia, serif; --body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+ --ink:#e6f1ee; --teal:#5cc3b2; --teal-soft:#16302c; --amber:#f2bd55; --amber-soft:#3a2e14;
+ --bg:#0d1a18; --surface:#13231f; --line:#27403a; --muted:#9db3ad; --on-accent:#0d1a18;
+ --ok:#5fcf8f; --ok-soft:#14321f; --bad:#f08a7c; --bad-soft:#3a1b17; --warn:#f2bd55; --warn-soft:#3a2e14; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--teal)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.brand small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.brand strong{font-family:var(--display);font-size:20px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);min-width:220px}
+.bar{flex:1;height:8px;background:var(--teal-soft);border-radius:99px;overflow:hidden;min-width:100px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+main{padding-block:24px 70px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.hero h1{font-size:clamp(28px,4.4vw,42px);margin:6px 0 10px}
+.hero p{margin:0 0 10px;max-width:68ch}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--teal-soft);color:var(--teal)}
+.chip.amber{background:var(--amber-soft);color:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:11px 20px;border:1px solid var(--teal);background:var(--teal);color:var(--on-accent);font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#1d1503}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+section.dim{margin-top:30px}
+.dimh{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.dimh .n{font-family:var(--mono);font-size:13px;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px}
+.dimh h2{font-size:24px}
+.dimh .en{font-size:13px;color:var(--muted);font-style:italic}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.q.done{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;font-family:var(--mono);font-size:13px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:3px 8px;margin-top:2px}
+.qt{flex:1;min-width:0}
+.qt p{margin:0;font-weight:600;font-size:16.5px}
+.qt .kind{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+.qt .qen{font-family:var(--display);font-style:italic;font-weight:600;font-size:16.5px}
+.help{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--teal);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.help[aria-expanded="true"]{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.opts{display:grid;gap:8px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px}
+.opt .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:2px;display:grid;place-items:center}
+.opt[aria-checked="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.opt[aria-checked="true"] .dot{border-color:var(--teal);background:var(--teal)}
+.opt[aria-checked="true"] .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--on-accent)}
+.panel{margin-top:12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);padding:12px 14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.panel[hidden]{display:none}
+.panel div b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.panel p{margin:0;font-size:14.5px}
+.panel .tip b{color:var(--warn)}
+.kw{display:flex;gap:6px;flex-wrap:wrap}
+.kw span{font-family:var(--mono);font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.avail{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.avail button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:600;font-size:14px}
+.avail button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* results */
+#results[hidden]{display:none}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ring{width:150px;height:150px}
+.verdict h2{font-size:30px;margin:4px 0 6px}
+.badge{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.badge.ok{background:var(--ok-soft);color:var(--ok)} .badge.warn{background:var(--warn-soft);color:var(--warn)} .badge.bad{background:var(--bad-soft);color:var(--bad)}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:16px}
+h3.sec{font-size:21px;margin-bottom:10px}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+.t th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--line);padding:7px 6px}
+.t td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:middle;font-variant-numeric:tabular-nums}
+.mini{height:8px;background:var(--teal-soft);border-radius:99px;overflow:hidden;min-width:90px}
+.mini i{display:block;height:100%;border-radius:99px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:16px}
+.kpi div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+.recs{display:grid;gap:10px}
+.rec{border-left:4px solid var(--c);background:var(--bg);border-radius:10px;padding:10px 14px}
+.rec .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.rec b{font-size:15.5px}
+.rec .d{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.rec p{margin:4px 0 0;font-size:14.5px}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plan>li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.plan .day{font-family:var(--mono);font-size:13px;background:var(--teal);color:var(--on-accent);border-radius:7px;display:grid;place-items:center;height:28px}
+.plan>li.exam .day{background:var(--amber);color:#1d1503}
+.plan ul{margin:0;padding-left:18px;font-size:14.5px}
+.tips{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tip .code{font-family:var(--mono);font-size:15px;background:var(--amber-soft);border-radius:7px;padding:4px 9px;display:inline-block;margin-bottom:6px}
+.tip b{display:block;font-family:var(--display);font-size:16px}
+.tip p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.voc{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.voc div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.voc b{font-family:var(--mono);font-size:14px}
+.voc span{display:block;font-size:14px}
+.voc em{display:block;font-size:13px;color:var(--muted)}
+.errs{display:grid;gap:8px}
+.errs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.errs .x{color:var(--bad)} .errs .v{color:var(--ok)}
+.rev{display:grid;gap:8px}
+.rev div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.rev .k{font-weight:700} .rev .ok{color:var(--ok)} .rev .ko{color:var(--bad)}
+.banner{border-radius:10px;padding:10px 14px;background:var(--warn-soft);color:var(--warn);font-weight:600;margin-top:12px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-block:20px;font-size:14px;color:var(--muted)}
+@media (max-width:640px){ .verdict{grid-template-columns:1fr} .errs div{grid-template-columns:1fr} .prog{min-width:0;width:100%} }
+@media print{ header.top,.help,.actions,.avail{display:none} body{background:#fff} .q,.card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand"><small>PSM I · Zéro à Héros · Auto-diagnostic</small><strong>Suis-je prêt pour le PSM I ?</strong></div>
+ <div class="prog" aria-live="polite"><div class="bar" aria-hidden="true"><i id="pbar" style="width:0"></i></div><span id="pcount">0 / 28</span></div>
+ <a class="btn ghost" href="indexQuiz.html" style="padding:7px 14px;font-size:14px">← Portail</a>
+</div></header>
+
+<main class="wrap">
+ <div class="card hero">
+  <div class="eyebrow">Readiness check · Professional Scrum Master I</div>
+  <h1>Suis-je prêt pour le PSM I ?</h1>
+  <p>28 questions en 7 domaines : votre préparation, vos scores et 15 vérifications express du Scrum Guide 2020, en anglais comme à l'examen. Chaque question a un bouton <strong>Aide</strong> qui explique pourquoi elle compte, comment y répondre honnêtement, les mots clés anglais et une astuce.</p>
+  <p>À la fin : un verdict, votre score par domaine, une <strong>durée de préparation estimée</strong> avec un plan jour par jour, des recommandations ciblées, les mots clés anglais à revoir, des astuces et les erreurs à éviter.</p>
+  <div class="facts"><span class="chip">⏱ 8 à 10 minutes</span><span class="chip">28 questions</span><span class="chip">Réponses gardées dans ce navigateur</span><span class="chip amber">Répondez honnêtement : l'outil ne juge pas, il oriente</span></div>
+  <div style="margin-top:16px"><div class="eyebrow">Combien d'heures par jour pouvez-vous réviser ?</div>
+   <div class="avail" role="group" aria-label="Heures de révision par jour" id="avail"></div></div>
+ </div>
+
+ <div id="form"></div>
+
+ <div class="actions" style="justify-content:center;margin-top:24px">
+  <button class="btn amber" id="go" type="button">Voir mon diagnostic</button>
+  <button class="btn ghost" id="reset" type="button">Recommencer</button>
+ </div>
+ <p class="muted" id="left" style="text-align:center;font-size:14px;margin:8px 0 0"></p>
+
+ <section id="results" hidden aria-live="polite"></section>
+</main>
+
+<footer><div class="wrap">PSM I · Zéro à Héros · SANOGO Souleymane, Consultant Formateur. Outil d'auto-évaluation fondé sur le Scrum Guide 2020 ; non affilié à Scrum.org. PSM™ est une marque de Scrum.org.</div></footer>
+
+<script>
+const DIMS = [
+ {id:1,fr:"Connaissance du Scrum Guide",en:"Scrum Guide knowledge"},
+ {id:2,fr:"Scrum Team et accountabilities",en:"Scrum Team & accountabilities"},
+ {id:3,fr:"Événements et timeboxes",en:"Events & timeboxes"},
+ {id:4,fr:"Artefacts et Definition of Done",en:"Artifacts & Definition of Done"},
+ {id:5,fr:"Entraînement et scores",en:"Practice & scores"},
+ {id:6,fr:"Anglais et vocabulaire",en:"English & key terms"},
+ {id:7,fr:"Stratégie d'examen et logistique",en:"Exam strategy & logistics"}
+];
+/* type s = auto-évaluation (0..3 points), c = vérification (1 bonne réponse) */
+const Q = [
+ {d:1,t:"s",q:"Combien de fois avez-vous lu le Scrum Guide 2020 en entier ?",o:["Jamais","Une fois","Deux fois","Trois fois ou plus, dont une en anglais"],
+  h:{why:"Toutes les questions de l'examen viennent de ce document de 14 pages. Le relire plusieurs fois fait apparaître les nuances que la première lecture rate.",how:"Comptez seulement les lectures complètes, de la définition jusqu'à la note de fin, pas les survols.",kw:["Scrum Guide 2020","purposefully incomplete"],tip:"Lisez une fois en français pour comprendre, puis deux fois en anglais pour les mots exacts."},
+  r:{t:"Lire le Scrum Guide 2020 en entier",m:120,p:"Une lecture en français, puis une en anglais crayon en main : soulignez chaque « must », « only », « should »."}},
+ {d:1,t:"s",q:"Pouvez-vous résumer chaque section du guide en une phrase, sans le regarder ?",o:["Non","Quelques sections","La plupart","Toutes"],
+  h:{why:"Résumer prouve que vous avez compris, pas seulement reconnu. L'examen pose des cas, pas des définitions.",how:"Prenez une feuille blanche : théorie, valeurs, équipe, PO, SM, Developers, 5 événements, 3 artefacts. Une phrase chacun.",kw:["empiricism","accountability","commitment"],tip:"Si une phrase ne vient pas, c'est le chapitre à relire en priorité dans le guide détaillé FR/EN."},
+  r:{t:"Faire une fiche « une phrase par section »",m:60,p:"Écrivez-la de mémoire, puis corrigez-la avec le guide détaillé (chapitres 2 à 6)."}},
+ {d:1,t:"c",q:"Scrum is founded on…",en:true,o:["Empiricism and lean thinking","The Agile Manifesto and Kanban","Detailed planning and control","Lean thinking and Waterfall"],a:0,
+  h:{why:"Le guide 2020 nomme exactement deux fondations. Les distracteurs mélangent un vrai mot et un faux.",how:"Cherchez la paire complète, pas un seul bon mot.",kw:["empiricism","lean thinking"],tip:"Lean a été ajouté en 2020 : les anciennes formations l'oublient."},
+  r:{t:"Revoir la théorie de Scrum",m:30,p:"Chapitre 2 du guide détaillé : fondations, piliers, valeurs."}},
+ {d:1,t:"c",q:"Which of these is NOT described in the Scrum Guide?",en:true,o:["Sprint Goal","Velocity","Definition of Done","Product Goal"],a:1,
+  h:{why:"Beaucoup de pratiques connues (velocity, story points, user stories) ne sont pas dans le guide. L'examen le teste souvent.",how:"Demandez-vous : ce mot apparaît-il dans les 14 pages ?",kw:["complementary practice","NOT"],tip:"« NOT » : trois options sont dans le guide, cherchez l'intrus."},
+  r:{t:"Apprendre la liste « hors Scrum Guide »",m:20,p:"Chapitre 9 du guide détaillé : velocity, DoR, user stories, Sprint 0, 3 questions du Daily…"}},
+ {d:2,t:"c",q:"Who is accountable for ordering the Product Backlog?",en:true,o:["The Scrum Master","The stakeholders","The Product Owner","The Developers"],a:2,
+  h:{why:"Les questions sur « qui décide » forment une bonne part de l'axe Scrum Team.",how:"Associez chaque décision à une seule accountability.",kw:["ordering","accountable","Product Owner"],tip:"« Ordered » dit plus que « prioritized » : valeur, risque, dépendances."},
+  r:{t:"Réviser « qui décide quoi »",m:30,p:"Tableau de synthèse « Qui décide ? » du portail et chapitre 3 du guide."}},
+ {d:2,t:"c",q:"What is the typical size of a Scrum Team?",en:true,o:["3 to 9 Developers","7 plus or minus 2","10 or fewer people","Any size if co-located"],a:2,
+  h:{why:"Le chiffre a changé en 2020. Les anciens supports donnent encore « 3 à 9 ».",how:"Retenez le mot « typically » : c'est une indication.",kw:["typically","10 or fewer"],tip:"Toute option avec « 3 to 9 » ou « 7 ± 2 » est un piège."},
+  r:{t:"Corriger le vocabulaire 2017",m:15,p:"Chapitre 9 : Development Team, servant-leader, 3 à 9, self-organizing."}},
+ {d:2,t:"c",q:"Who is accountable for creating a valuable, useful Increment every Sprint?",en:true,o:["The Developers","The Product Owner","The entire Scrum Team","The Scrum Master"],a:2,
+  h:{why:"C'est le piège le plus choisi de l'axe 1.",how:"Distinguez « créer un Increment de valeur » (équipe) et « maximiser la valeur » (PO).",kw:["entire Scrum Team","valuable, useful Increment"],tip:"« Les Developers » sonne juste… et c'est faux."},
+  r:{t:"Revoir les accountabilities",m:30,p:"Chapitre 3 du guide : PO, SM, Developers, Scrum Team."}},
+ {d:2,t:"s",q:"Faites-vous la différence entre accountable / responsible, effectiveness / efficiency, « cause the removal » / « remove » ?",o:["Non","Vaguement","Pour la plupart","Oui, et je sais l'expliquer"],
+  h:{why:"Ces nuances décident de nombreuses questions sur le Scrum Master et le Product Owner.",how:"Essayez d'expliquer chaque paire à voix haute en 20 secondes.",kw:["accountable","effectiveness","cause the removal"],tip:"Le PO délègue le travail, jamais l'accountability."},
+  r:{t:"Travailler les 20 nuances",m:40,p:"Chapitre 10 du guide FR/EN et onglet « Nuances » des Practice Exams."}},
+ {d:3,t:"c",q:"What is the timebox of the Daily Scrum for a two-week Sprint?",en:true,o:["7 minutes","15 minutes","30 minutes","It depends on team size"],a:1,
+  h:{why:"Question piège classique : seuls Planning, Review et Retro sont « usually shorter ».",how:"Le Daily ne dépend ni de la durée du Sprint ni de la taille de l'équipe.",kw:["timebox","Daily Scrum"],tip:"8 · 4 · 3 · 15 : le 15 ne bouge jamais."},
+  r:{t:"Mémoriser les timeboxes",m:15,p:"8 · 4 · 3 · 15 et la règle « usually shorter »."}},
+ {d:3,t:"c",q:"Who has the authority to cancel a Sprint?",en:true,o:["The Scrum Master","The Product Owner","The Developers","Management"],a:1,
+  h:{why:"L'annulation revient souvent, avec des distracteurs crédibles.",how:"Une seule personne, et une seule raison : un Sprint Goal obsolète.",kw:["cancel","obsolete Sprint Goal"],tip:"Un retard n'est jamais une raison d'annuler."},
+  r:{t:"Revoir les règles du Sprint",m:30,p:"Chapitre 4 : Sprint, annulation, renégociation du périmètre."}},
+ {d:3,t:"c",q:"Which event concludes the Sprint?",en:true,o:["Sprint Review","Sprint Retrospective","Release","Product Backlog refinement"],a:1,
+  h:{why:"L'ordre des événements est souvent testé.",how:"Review d'abord, puis Retro ; le Sprint suivant démarre aussitôt.",kw:["concludes","Sprint Retrospective"],tip:"Le refinement n'est pas un événement."},
+  r:{t:"Revoir l'enchaînement des événements",m:20,p:"Planning → Daily ×n → Review → Retrospective."}},
+ {d:3,t:"s",q:"Pouvez-vous donner, pour chaque événement : objectif, participants, timebox, sortie ?",o:["Non","Pour 1 ou 2 événements","Pour 3 ou 4","Pour les 5, sans hésiter"],
+  h:{why:"L'axe Events est le plus pondéré : environ 12 questions sur 80.",how:"Remplissez le tableau de mémoire : 5 lignes, 4 colonnes.",kw:["Sprint Planning","Sprint Review","Sprint Retrospective"],tip:"Planning : Why → What → How."},
+  r:{t:"Refaire le tableau des événements",m:45,p:"Tableau du chapitre 4, à recopier de mémoire puis corriger."}},
+ {d:4,t:"c",q:"What is the commitment for the Sprint Backlog?",en:true,o:["The Product Goal","The Sprint Goal","The Definition of Done","The forecast"],a:1,
+  h:{why:"Les 3 engagements sont presque toujours testés.",how:"Un artefact, un engagement.",kw:["commitment","Sprint Goal"],tip:"PB → PG · SB → SG · Inc → DoD. « Forecast » vient de 2017."},
+  r:{t:"Fixer les 3 engagements",m:15,p:"Mnémotechnique PB → PG · SB → SG · Inc → DoD."}},
+ {d:4,t:"c",q:"At the end of the Sprint, an item does not meet the Definition of Done. What happens?",en:true,o:["It is shown at the Review as partial work","It returns to the Product Backlog","It moves automatically to the next Sprint","It is released with known issues"],a:1,
+  h:{why:"Le travail non Done est l'un des pièges favoris de l'axe Done.",how:"Non Done = ni livré, ni présenté.",kw:["Definition of Done","undone work"],tip:"Rien n'est « automatique » en Scrum : le PO réordonne."},
+  r:{t:"Revoir la Definition of Done",m:30,p:"Chapitre 6 : DoD, Increment, standard, multi-équipes."}},
+ {d:4,t:"c",q:"Several Scrum Teams work on the same product. What about the Definition of Done?",en:true,o:["Each team defines its own","They mutually define and comply with the same one","The Product Owner defines it alone","The Scrum Masters approve it"],a:1,
+  h:{why:"Question classique de « scaling » dans le PSM I.",how:"Un produit : un PO, un Product Backlog, un Product Goal, une DoD.",kw:["mutually define","same Definition of Done"],tip:"1 · 1 · 1 · 1."},
+  r:{t:"Revoir plusieurs équipes, un produit",m:15,p:"Chapitre 3 (fin) et chapitre 6."}},
+ {d:4,t:"c",q:"Who is responsible for sizing Product Backlog items?",en:true,o:["The Product Owner","The Scrum Master","The Developers who will be doing the work","The stakeholders"],a:2,
+  h:{why:"Le PO est un distracteur fréquent car il « connaît les items ».",how:"Qui fera le travail ? C'est lui qui dimensionne.",kw:["sizing","refinement"],tip:"Le PO peut influencer en expliquant, pas dimensionner."},
+  r:{t:"Revoir la gestion du Product Backlog",m:20,p:"Chapitre 5 : refinement, ordre, taille, readiness."}},
+ {d:5,t:"s",q:"Quel est votre score à votre dernière série de 80 questions chronométrées (mode Exam) ?",o:["Moins de 70 %, ou jamais fait","70 à 84 %","85 à 89 %","90 % ou plus"],
+  h:{why:"C'est l'indicateur le plus fiable de réussite. Le seuil réel est 85 %, et le stress coûte souvent quelques points.",how:"Prenez une série complète de 80 questions en mode Exam, pas en mode Learn.",kw:["passing score","timed run"],tip:"Visez 90 % pour garder une marge le jour J."},
+  r:{t:"Faire une série de 80 en mode Exam",m:75,p:"Practice Exams « Mixte » ou Final Exam 1, 60 minutes, sans notes, puis 15 min de revue."}},
+ {d:5,t:"s",q:"Combien de séries complètes de 80 questions chronométrées avez-vous faites ?",o:["Aucune","Une","Deux","Trois ou plus"],
+  h:{why:"Une seule série ne dit rien de votre régularité.",how:"Comptez uniquement les séries de 80 en mode Exam.",kw:["mock exam","consistency"],tip:"Deux résultats ≥ 90 % de suite valent mieux qu'un seul 95 %."},
+  r:{t:"Enchaîner des séries complètes",m:150,p:"Deux séries de 80 sur deux jours différents (Final Exam 1 puis 2)."}},
+ {d:5,t:"s",q:"Où en êtes-vous avec le Scrum Open de Scrum.org (gratuit) ?",o:["Jamais fait","Fait, moins de 100 %","100 % une fois","100 % trois fois de suite"],
+  h:{why:"C'est le quiz officiel, le plus proche du style des vraies questions.",how:"scrum.org/open-assessments/scrum-open, en mode « Full Feedback ».",kw:["Open Assessment","Scrum Open"],tip:"Si vous ne faites pas 100 % rapidement, ce n'est pas le moment de réserver."},
+  r:{t:"Passer le Scrum Open jusqu'à 100 %",m:45,p:"Trois passages de suite à 100 %. Lien dans le portail."}},
+ {d:5,t:"s",q:"Après un quiz, relisez-vous l'explication de chaque erreur ?",o:["Jamais","Parfois","Souvent","Toujours, et je note la nuance"],
+  h:{why:"On progresse sur les erreurs, pas sur les bonnes réponses.",how:"Utilisez le filtre « Mes erreurs » des résultats.",kw:["review","nuance","trap"],tip:"Notez le piège en une ligne : vous reconstituez votre propre liste de pièges."},
+  r:{t:"Relire toutes vos erreurs",m:40,p:"Filtre « Mes erreurs » dans chaque simulateur, avec la nuance et le piège."}},
+ {d:5,t:"s",q:"Au dernier essai, combien d'axes étaient sous 85 % ?",o:["4 ou plus, ou je ne sais pas","2 ou 3","1","Aucun"],
+  h:{why:"Un seul axe faible peut coûter 4 à 6 points le jour J.",how:"Regardez le tableau « Score par axe » de vos derniers résultats.",kw:["focus area","weak area"],tip:"Travaillez d'abord les axes lourds : Events (12) et Scrum Team (10)."},
+  r:{t:"Cibler vos axes faibles",m:60,p:"Mode Learn sur l'axe, chapitre correspondant du guide, puis 30 questions en mode Exam."}},
+ {d:6,t:"s",q:"Comment lisez-vous une question en anglais ?",o:["Je traduis mot à mot","Avec effort","À l'aise","Sans effort, comme en français"],
+  h:{why:"L'examen est en anglais et dure 45 secondes par question : la traduction mentale coûte du temps.",how:"Chronométrez-vous sur 10 questions en anglais.",kw:["best answer","choose two"],tip:"Apprenez les 30 termes du glossaire FR/EN : ils couvrent l'essentiel."},
+  r:{t:"Travailler l'anglais de l'examen",m:60,p:"Glossaire (chap. 15) et encadrés « Key vocabulary & nuances » du guide FR/EN."}},
+ {d:6,t:"c",q:"In the Scrum Guide, “self-managing” means the Scrum Team internally decides…",en:true,o:["only how to do the work","who does what, when, and how","what the Product Goal is","who joins the team"],a:1,
+  h:{why:"Le sens de « self-managing » a changé en 2020.",how:"Cherchez l'option la plus complète.",kw:["self-managing","self-organizing"],tip:"Only how = 2017 (self-organizing)."},
+  r:{t:"Revoir l'auto-gestion",m:20,p:"Chapitre 7 du guide détaillé."}},
+ {d:6,t:"c",q:"The Scrum Master is accountable for the Scrum Team's…",en:true,o:["efficiency","velocity","effectiveness","performance reviews"],a:2,
+  h:{why:"Deux mots proches en anglais, deux sens différents.",how:"Effectiveness : faire les bonnes choses, bien.",kw:["effectiveness","efficiency"],tip:"Efficiency est le distracteur classique."},
+  r:{t:"Revoir les nuances de vocabulaire",m:20,p:"Chapitre 10 : accountable, effectiveness, ordered, typically…"}},
+ {d:7,t:"s",q:"Tenez-vous le rythme de 45 secondes par question ?",o:["Jamais testé","Je dépasse souvent","Presque","Oui, avec 5 à 10 minutes d'avance"],
+  h:{why:"80 questions en 60 minutes : un retard au milieu crée du stress à la fin.",how:"Regardez le temps utilisé dans vos résultats de série complète.",kw:["timebox","bookmark"],tip:"Repères : 30 questions à 20 min, 60 à 40 min."},
+  r:{t:"Travailler la gestion du temps",m:30,p:"Une série de 50 questions en 37 minutes, en marquant toute question au-delà d'une minute."}},
+ {d:7,t:"s",q:"Repérez-vous systématiquement les mots clés : NOT, best, first, must, choose two ?",o:["Non","Parfois","Généralement","Systématiquement"],
+  h:{why:"Un mot mal lu fait perdre une question que vous connaissiez.",how:"Sur vos dernières erreurs, combien venaient d'une mauvaise lecture ?",kw:["NOT","best","choose two"],tip:"Lisez la dernière ligne de la question en premier : elle dit ce qu'on attend."},
+  r:{t:"Appliquer la méthode de lecture",m:20,p:"Chapitre 14 : 5 étapes, de l'acteur au mot clé."}},
+ {d:7,t:"c",q:"In a “choose the two best answers” question, you select one correct and one wrong answer. You get:",en:true,o:["Half a point","No points","One point","It depends on the question"],a:1,
+  h:{why:"Le PSM I n'a pas de points partiels.",how:"Une réponse multiple est tout juste ou tout faux.",kw:["multiple answer","no partial credit"],tip:"Cochez exactement le nombre demandé."},
+  r:{t:"Revoir les formats de question",m:10,p:"Chapitre 1 : réponse unique, multiple, Vrai/Faux."}},
+ {d:7,t:"s",q:"Logistique : mot de passe acheté, créneau de 60 min, ordinateur et connexion prêts ?",o:["Rien de prêt","Une chose","Presque tout","Tout est prêt"],
+  h:{why:"Une coupure ou une interruption coûte plus cher que n'importe quelle question.",how:"Mot de passe Scrum.org (200 USD, sans expiration), lieu calme, ordinateur branché, notifications coupées.",kw:["assessment password","60-minute timebox"],tip:"Le mot de passe n'expire pas : achetez-le quand vos scores sont stables."},
+  r:{t:"Préparer la logistique",m:20,p:"Créneau réservé, test de connexion, mot de passe à portée de main."}}
+];
+const VOC = {
+ 1:[["Lightweight framework","Cadre léger","Pas une méthode"],["Empiricism","Empirisme","Décider sur l'observé"],["Purposefully incomplete","Volontairement incomplet","On ajoute, on ne retire pas"]],
+ 2:[["Accountable","Redevable du résultat","Ne se délègue pas"],["Cross-functional","Pluridisciplinaire","Compétences collectives"],["True leader who serves","Vrai leader au service","Remplace servant-leader"]],
+ 3:[["Timebox","Durée maximale","8 · 4 · 3 · 15"],["Obsolete","Obsolète","Seule raison d'annuler"],["Working session","Séance de travail","La Review n'est pas une porte"]],
+ 4:[["Commitment","Engagement","PG · SG · DoD"],["Increment is born","Un Increment naît","Dès que la DoD est respectée"],["Emergent","Émergent","Product Backlog jamais complet"]],
+ 5:[["Passing score","Seuil de réussite","85 % = 68/80"],["Open Assessment","Quiz officiel gratuit","Scrum Open"],["Focus area","Axe évalué","13 axes"]],
+ 6:[["Self-managing","Auto-géré","Qui, quoi, quand, comment"],["Effectiveness","Efficacité","≠ efficiency"],["Ordered","Ordonné","≠ seulement priorisé"]],
+ 7:[["Best / first","Meilleure / d'abord","Plusieurs options plausibles"],["NOT / EXCEPT","Sauf","Cherchez l'intrus"],["No partial credit","Pas de point partiel","Réponses multiples"]]
+};
+const TIPS = [
+ ["8·4·3·15","Timeboxes","Planning 8 h, Review 4 h, Retro 3 h, Daily 15 min toujours."],
+ ["T→I→A","Piliers","Transparence, Inspection, Adaptation."],
+ ["C·F·O·R·C","Valeurs","Commitment, Focus, Openness, Respect, Courage."],
+ ["PB→PG · SB→SG · Inc→DoD","Engagements","Un artefact, un engagement."],
+ ["Why · What · How","Sprint Planning","Les trois sujets, dans l'ordre."],
+ ["always / never = ✗","Absolus","Souvent faux, sauf si le guide le dit."],
+ ["Guide > terrain","Règle d'or","Le Scrum Guide 2020 l'emporte sur vos habitudes."],
+ ["45 s","Rythme","Plus d'une minute ? Marquez, répondez provisoirement, avancez."]
+];
+const ERRS = [
+ ["Réserver l'examen après un seul bon score","Attendre deux séries de 80 à 90 % ou plus"],
+ ["Réviser uniquement en mode Learn","Alterner Learn (comprendre) et Exam (chrono)"],
+ ["Refaire les mêmes questions jusqu'à les connaître par cœur","Espacer les séries ; viser la compréhension, pas la mémoire"],
+ ["Répondre avec son expérience de terrain","Répondre avec le Scrum Guide 2020"],
+ ["Laisser une question sans réponse","Toujours répondre : une erreur ne coûte rien de plus"],
+ ["Cocher trois réponses à un « choose two »","Exactement le nombre demandé"],
+ ["Apprendre avec un support d'avant 2020","Vérifier le vocabulaire : Developers, self-managing, 10 or fewer"]
+];
+
+const KEY = "psm1-ready-v1";
+let st = { a:{}, h:2 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.a) st = s; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* availability */
+const avail = document.getElementById("avail");
+avail.innerHTML = [1,2,3,4].map(h => `<button type="button" data-h="${h}" aria-pressed="${st.h===h}">${h} h / jour</button>`).join("");
+avail.onclick = e => { const b = e.target.closest("[data-h]"); if (!b) return; st.h = +b.dataset.h; save(); avail.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.h === st.h)); if (!document.getElementById("results").hidden) showResults(false); };
+
+/* form */
+const form = document.getElementById("form");
+form.innerHTML = DIMS.map(d => `<section class="dim" id="dim${d.id}"><div class="dimh"><span class="n">${d.id} / 7</span><h2>${d.fr}</h2><span class="en">${d.en}</span></div>` +
+ Q.map((q, i) => ({q, i})).filter(x => x.q.d === d.id).map(({q, i}) => `
+ <div class="q" id="q${i}" data-i="${i}">
+  <div class="qtop"><span class="qn">${String(i+1).padStart(2,"0")}</span>
+   <div class="qt"><p class="${q.en ? "qen" : ""}">${esc(q.q)}</p><div class="kind">${q.t === "s" ? "Auto-évaluation" : "Vérification express · en anglais"}</div></div>
+   <button type="button" class="help" aria-expanded="false" aria-controls="h${i}">Aide ?</button></div>
+  <div class="opts" role="radiogroup" aria-label="Réponses à la question ${i+1}">${q.o.map((o, k) => `<button type="button" role="radio" class="opt" data-k="${k}" aria-checked="${st.a[i] === k}"><span class="dot" aria-hidden="true"></span><span>${esc(o)}</span></button>`).join("")}</div>
+  <div class="panel" id="h${i}" hidden>
+   <div><b>Pourquoi cette question</b><p>${esc(q.h.why)}</p></div>
+   <div><b>Comment répondre</b><p>${esc(q.h.how)}</p></div>
+   <div><b>Mots clés · Key words</b><div class="kw">${q.h.kw.map(k => `<span>${esc(k)}</span>`).join("")}</div></div>
+   <div class="tip"><b>Astuce</b><p>${esc(q.h.tip)}</p></div>
+  </div>
+ </div>`).join("") + `</section>`).join("");
+
+form.addEventListener("click", e => {
+ const h = e.target.closest(".help");
+ if (h) { const p = document.getElementById(h.getAttribute("aria-controls")); const open = h.getAttribute("aria-expanded") === "true"; h.setAttribute("aria-expanded", !open); p.hidden = open; h.textContent = open ? "Aide ?" : "Masquer l'aide"; return; }
+ const o = e.target.closest(".opt"); if (!o) return;
+ const card = o.closest(".q"), i = +card.dataset.i;
+ st.a[i] = +o.dataset.k; save();
+ card.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-checked", x === o));
+ upd();
+});
+function upd(){
+ const n = Object.keys(st.a).length;
+ document.getElementById("pbar").style.width = (n / Q.length * 100) + "%";
+ document.getElementById("pcount").textContent = n + " / " + Q.length;
+ document.getElementById("left").textContent = n < Q.length ? (Q.length - n) + " question(s) sans réponse : elles compteront comme « à travailler »." : "Toutes les questions ont une réponse.";
+ Q.forEach((q, i) => document.getElementById("q" + i).classList.toggle("done", st.a[i] !== undefined));
+}
+upd();
+
+/* scoring */
+const pts = (q, i) => { const a = st.a[i]; if (a === undefined) return 0; return q.t === "s" ? a / 3 : (a === q.a ? 1 : 0); };
+const weak = (q, i) => { const a = st.a[i]; return a === undefined || (q.t === "s" ? a < 2 : a !== q.a); };
+const col = p => p >= 85 ? "var(--ok)" : p >= 65 ? "var(--warn)" : "var(--bad)";
+
+function ring(p){
+ const r = 62, c = 2*Math.PI*r, off = c*(1-p/100);
+ return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="Score de préparation ${p} pour cent"><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--teal-soft)" stroke-width="13"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${col(p)}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 75 75)"/><text x="75" y="80" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="34" font-weight="700" fill="var(--ink)">${p}%</text><text x="75" y="102" text-anchor="middle" font-size="11" fill="var(--muted)">préparation</text></svg>`;
+}
+
+function showResults(scroll){
+ const dimP = DIMS.map(d => { const qs = Q.map((q, i) => ({q, i})).filter(x => x.q.d === d.id); return { d, p: Math.round(qs.reduce((s, x) => s + pts(x.q, x.i), 0) / qs.length * 100) }; });
+ const g = Math.round(Q.reduce((s, q, i) => s + pts(q, i), 0) / Q.length * 100);
+ const checks = Q.map((q, i) => ({q, i})).filter(x => x.q.t === "c");
+ const okChecks = checks.filter(x => st.a[x.i] === x.q.a).length;
+ const mock = st.a[16] ?? 0; // dernier score série 80
+ const minDim = Math.min(...dimP.map(x => x.p));
+ let v;
+ if (g >= 85 && mock === 3 && minDim >= 70) v = ["ok","Prêt pour l'examen","Vos réponses montrent une préparation solide. Confirmez avec une dernière série de 80 questions à 90 % ou plus, puis réservez votre examen."];
+ else if (g >= 65) v = ["warn","Presque prêt","La base est là. Quelques domaines demandent encore du travail ciblé avant de réserver l'examen."];
+ else v = ["bad","Pas encore prêt","Prenez le temps de consolider les fondamentaux : la durée et le plan ci-dessous vous guident."];
+
+ const recs = Q.map((q, i) => ({q, i})).filter(x => weak(x.q, x.i)).sort((x, y) => dimP.find(z => z.d.id === x.q.d).p - dimP.find(z => z.d.id === y.q.d).p);
+ const seen = new Set(), recU = recs.filter(x => { if (seen.has(x.q.r.t)) return false; seen.add(x.q.r.t); return true; });
+ const totalMin = recU.reduce((s, x) => s + x.q.r.m, 0) + (v[0] === "ok" ? 75 : 150); // + séries de confirmation
+ const hours = Math.ceil(totalMin / 60), days = Math.max(1, Math.ceil(totalMin / (st.h * 60)));
+ const examDay = new Date(); examDay.setDate(examDay.getDate() + days + 1);
+ const fmtD = d => d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" });
+
+ /* plan: répartir les recommandations sur les jours */
+ const cap = st.h * 60, plan = []; let cur = [], used = 0;
+ [...recU].sort((x, y) => x.q.d - y.q.d).forEach(x => { if (used + x.q.r.m > cap && cur.length) { plan.push(cur); cur = []; used = 0; } cur.push(x.q.r.t + " (" + x.q.r.m + " min)"); used += x.q.r.m; });
+ if (cur.length) plan.push(cur);
+ plan.push(["Série complète de 80 questions en mode Exam (Final Exam 1 ou 2)", "Revue des erreurs, puis fiche mémo de 10 pages", "Si ≥ 90 % deux fois de suite : acheter le mot de passe et réserver"]);
+
+ const weakDims = dimP.filter(x => x.p < 85).map(x => x.d.id);
+ const vocDims = weakDims.length ? weakDims : [6, 7];
+
+ const R = document.getElementById("results");
+ R.hidden = false;
+ R.innerHTML = `
+ <div class="card" style="margin-top:28px"><div class="verdict">${ring(g)}<div style="min-width:0"><div class="eyebrow">Votre diagnostic · Readiness result</div><h2>${v[1]}</h2><span class="badge ${v[0]}">${g >= 85 ? "Ready" : g >= 65 ? "Almost ready" : "Not ready yet"}</span><p style="margin:10px 0 0">${v[2]}</p></div></div>
+  <div class="kpi">
+   <div><b>${okChecks} / ${checks.length}</b><span>vérifications express réussies</span></div>
+   <div><b>${hours} h</b><span>de préparation estimée</span></div>
+   <div><b>${days} jour${days > 1 ? "s" : ""}</b><span>à ${st.h} h par jour</span></div>
+   <div><b style="font-size:19px">${fmtD(examDay)}</b><span>date d'examen envisageable, au plus tôt</span></div>
+  </div>
+  ${Object.keys(st.a).length < Q.length ? `<div class="banner">${Q.length - Object.keys(st.a).length} question(s) sans réponse comptent comme « à travailler » : complétez-les pour un diagnostic plus juste.</div>` : ""}
+ </div>
+
+ <div class="grid2">
+  <div class="card"><h3 class="sec">Score par domaine</h3><table class="t"><thead><tr><th>Domaine</th><th>Score</th><th></th></tr></thead><tbody>
+   ${dimP.map(x => `<tr><td>${x.d.fr}<br><span class="muted" style="font-size:12.5px;font-style:italic">${x.d.en}</span></td><td><strong>${x.p} %</strong></td><td style="width:34%"><div class="mini"><i style="width:${x.p}%;background:${col(x.p)}"></i></div></td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="card"><h3 class="sec">Recommandations prioritaires</h3><div class="recs">
+   ${recU.length ? recU.slice(0, 8).map(x => { const dp = dimP.find(z => z.d.id === x.q.d).p; return `<div class="rec" style="--c:${col(dp)}"><div class="h"><b>${esc(x.q.r.t)}</b><span class="d">≈ ${x.q.r.m} min · ${DIMS[x.q.d-1].fr}</span></div><p>${esc(x.q.r.p)}</p></div>`; }).join("") : `<div class="rec" style="--c:var(--ok)"><b>Aucun point faible détecté</b><p>Gardez le rythme : une série de 80 par jour jusqu'à l'examen et la fiche mémo le matin.</p></div>`}
+   ${recU.length > 8 ? `<p class="muted" style="margin:0;font-size:14px">+ ${recU.length - 8} autre(s) action(s), intégrée(s) au plan ci-dessous.</p>` : ""}
+  </div></div>
+ </div>
+
+ <div class="card" style="margin-top:16px"><h3 class="sec">Plan de préparation · ${days} jour${days > 1 ? "s" : ""} à ${st.h} h</h3>
+  <p class="muted" style="margin:-4px 0 12px;font-size:14.5px">Changez vos heures par jour en haut de la page : le plan se recalcule.</p>
+  <p class="muted" style="margin:-6px 0 10px;font-size:14px">Ordre pédagogique : le Scrum Guide d'abord, puis les rôles, les événements, les artefacts, l'entraînement, l'anglais et la stratégie.</p><ol class="plan">${plan.map((d, k) => `<li class="${k === plan.length - 1 ? "exam" : ""}"><span class="day">J${k+1}</span><ul>${d.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("")}</ol>
+  <div class="actions"><a class="btn" href="PSM1_Practice_Exams.html">Practice Exams</a><a class="btn amber" href="PSM1_FinalExam_1.html">Final Exam 1</a><a class="btn ghost" href="PSM1_FinalExam_2.html">Final Exam 2</a><a class="btn ghost" href="PSM1_Guide_Detaille_FR_EN.pdf">Guide FR/EN</a><a class="btn ghost" href="https://www.scrum.org/open-assessments/scrum-open" target="_blank" rel="noopener">Scrum Open</a></div>
+ </div>
+
+ <div class="card" style="margin-top:16px"><h3 class="sec">Mots clés anglais à revoir · Key words</h3>
+  <p class="muted" style="margin:-4px 0 12px;font-size:14.5px">${weakDims.length ? "Pour vos domaines sous 85 %." : "Aucun domaine sous 85 % : voici les termes qui piègent le plus le jour J."}</p>
+  <div class="voc">${vocDims.flatMap(id => VOC[id]).map(([a, b, c]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span><em>${esc(c)}</em></div>`).join("")}</div>
+ </div>
+
+ <div class="card" style="margin-top:16px"><h3 class="sec">Astuces mémo · Tips &amp; tricks</h3>
+  <div class="tips">${TIPS.map(([a, b, c]) => `<div class="tip"><span class="code">${esc(a)}</span><b>${esc(b)}</b><p>${esc(c)}</p></div>`).join("")}</div>
+ </div>
+
+ <div class="card" style="margin-top:16px"><h3 class="sec">Erreurs de préparation à éviter</h3>
+  <div class="errs">${ERRS.map(([a, b]) => `<div><span class="x">✗ ${esc(a)}</span><span class="v">✓ ${esc(b)}</span></div>`).join("")}</div>
+ </div>
+
+ <div class="card" style="margin-top:16px"><h3 class="sec">Corrigé des vérifications express</h3>
+  <div class="rev">${checks.map(({q, i}) => { const a = st.a[i], ok = a === q.a; return `<div><span class="k">Q${i+1}.</span> <em>${esc(q.q)}</em><br>${a === undefined ? `<span class="ko">Sans réponse.</span>` : ok ? `<span class="ok">✓ Correct.</span>` : `<span class="ko">✗ Votre réponse : ${esc(q.o[a])}.</span>`} Bonne réponse : <strong>${esc(q.o[q.a])}</strong>. <span class="muted">${esc(q.h.tip)}</span></div>`; }).join("")}</div>
+  <div class="actions"><button class="btn ghost" type="button" onclick="window.print()">Imprimer mon diagnostic</button></div>
+ </div>`;
+ if (scroll) R.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+document.getElementById("go").onclick = () => showResults(true);
+document.getElementById("reset").onclick = () => {
+ if (!confirm("Effacer toutes vos réponses ?")) return;
+ st = { a:{}, h:st.h }; save();
+ document.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-checked", "false"));
+ document.getElementById("results").hidden = true; upd(); window.scrollTo(0, 0);
+};
+</script>
+</body>
+</html>

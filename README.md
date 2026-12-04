@@ -11,6 +11,7 @@ Point d'entrée : **`indexQuiz.html`**.
 | Fichier | Rôle | Contenu |
 |---|---|---|
 | `indexQuiz.html` | Portail | Parcours 7 jours, accès aux 3 quiz, liens Scrum.org, 13 axes, tableaux de synthèse, 20 essentiels, mémo, checklist interactive |
+| `PSM1_Suis_Je_Pret.html` | Auto-diagnostic | 28 questions en 7 domaines (dont 15 vérifications express en anglais), aide contextuelle, verdict, score par domaine, durée de préparation et plan jour par jour, recommandations, mots clés anglais, astuces, erreurs à éviter |
 | `PSM1_Practice_Exams.html` | Quiz d'apprentissage | 3 examens de 80 questions (règles de base, confirmation, scénarios) + série mixte sur 240 questions ; explications EN + FR ; onglets 40 points clés, 20 nuances, 40 pièges, 20 astuces, 10 cas pratiques |
 | `PSM1_FinalExam_1.html` | Examen blanc n° 1 | 80 questions, modes Learn et Exam, Top 40 pièges, cheat sheet |
 | `PSM1_FinalExam_2.html` | Examen blanc n° 2 | 80 autres questions, mêmes fonctions |
