@@ -15,7 +15,7 @@ Point d'entrée : **`indexQuiz.html`**.
 | `PSM1_FinalExam_1.html` | Examen blanc n° 1 | 80 questions, modes Learn et Exam, Top 40 pièges, cheat sheet |
 | `PSM1_FinalExam_2.html` | Examen blanc n° 2 | 80 autres questions, mêmes fonctions |
 | `PSM1_Synthese_Memo.pdf` | Fiche imprimable (10 pages A4) | Examen et 13 axes · accountabilities · événements · artefacts et DoD · piliers, valeurs, qui décide · 40 essentiels · 30 pièges · astuces mémo et techniques d'examen · checklist et parcours |
-| `PSM1_Guide_Detaille.pdf` | Guide détaillé (40 pages A4) | 16 chapitres : examen, théorie, Scrum Team, événements, artefacts, DoD, auto-gestion/coaching/facilitation, valeur et prévisions, hors guide, 20 nuances, 40 pièges, 10 cas pratiques, 26 questions commentées, mémo et techniques, glossaire EN/FR, plan et checklist |
+| `PSM1_Guide_Detaille_FR_EN.pdf` | Guide détaillé bilingue FR/EN (55 pages A4) | Titres clés, phrases clés du Scrum Guide 2020, synthèses (Key takeaways) et encadrés « Key vocabulary & nuances » en anglais ; 16 chapitres : examen, théorie, Scrum Team, événements, artefacts, DoD, auto-gestion/coaching/facilitation, valeur et prévisions, hors guide, 20 nuances, 40 pièges, 10 cas pratiques, 26 questions commentées, mémo et techniques, glossaire EN/FR, plan et checklist |
 | `README.md` | Ce document | |
 
 > **Important :** gardez tous les fichiers **dans le même dossier**. Le portail les appelle par lien relatif.
@@ -110,7 +110,7 @@ Vérifier les conditions à jour sur la page officielle avant l'achat.
 
 - Projeter le portail en début de séance ; faire cocher la checklist en fin de journée.
 - Faire passer une série de 30 questions en mode Exam en ouverture de chaque jour, puis débriefer les axes les plus faibles.
-- Imprimer et relier `PSM1_Guide_Detaille.pdf` (support de cours) et `PSM1_Synthese_Memo.pdf` (fiche de veille d'examen) pour chaque participant, en A4 couleur recto-verso.
+- Imprimer et relier `PSM1_Guide_Detaille_FR_EN.pdf` (support de cours) et `PSM1_Synthese_Memo.pdf` (fiche de veille d'examen) pour chaque participant, en A4 couleur recto-verso.
 - Réserver J6 au premier examen blanc complet (80 questions, 60 minutes, sans notes).
 
 ## 10. Mentions
