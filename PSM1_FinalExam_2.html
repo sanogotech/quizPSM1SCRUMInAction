@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>PSM I Final Exam 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+ /* PSM I kit palette: teal, ink, amber. Layout: sticky tab bar, reading column, question palette on the right during the exam */
+ --ink:#0f2a26; --teal:#0b6e63; --teal-soft:#e3f0ec; --amber:#e9a92c; --amber-soft:#fdf3dc;
+ --bg:#f5f8f7; --surface:#ffffff; --line:#d3e1dd; --muted:#5d716c; --on-accent:#ffffff;
+ --ok:#1e7b4a; --ok-soft:#e4f3ea; --bad:#b83a2e; --bad-soft:#fbe9e6; --warn:#9a6200; --warn-soft:#fdf0d8;
+ --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+ --body:"IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+ --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){
+  --ink:#e6f1ee; --teal:#5cc3b2; --teal-soft:#16302c; --amber:#f2bd55; --amber-soft:#3a2e14;
+  --bg:#0d1a18; --surface:#13231f; --line:#27403a; --muted:#9db3ad; --on-accent:#0d1a18;
+  --ok:#5fcf8f; --ok-soft:#14321f; --bad:#f08a7c; --bad-soft:#3a1b17; --warn:#f2bd55; --warn-soft:#3a2e14;
+  color-scheme: dark;
+ }
+}
+:root[data-theme="dark"]{
+ --ink:#e6f1ee; --teal:#5cc3b2; --teal-soft:#16302c; --amber:#f2bd55; --amber-soft:#3a2e14;
+ --bg:#0d1a18; --surface:#13231f; --line:#27403a; --muted:#9db3ad; --on-accent:#0d1a18;
+ --ok:#5fcf8f; --ok-soft:#14321f; --bad:#f08a7c; --bad-soft:#3a1b17; --warn:#f2bd55; --warn-soft:#3a2e14;
+ color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.brand small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.brand strong{font-family:var(--display);font-size:20px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs a{padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;border:1px solid transparent}
+nav.tabs a[aria-current="page"]{background:var(--teal);color:var(--on-accent)}
+nav.tabs a:not([aria-current="page"]):hover{border-color:var(--line);color:var(--ink)}
+main{padding-block:26px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+section+section{margin-top:22px}
+h2.sec{font-size:24px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:10px 18px;border:1px solid var(--teal);background:var(--teal);color:var(--on-accent);font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#1d1503}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.info{background:var(--teal-soft);color:var(--teal)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 6px}
+.t td{border-bottom:1px solid var(--line);padding:8px 6px;font-variant-numeric:tabular-nums;vertical-align:top}
+.tablebox{overflow-x:auto}
+.bar{height:8px;background:var(--teal-soft);border-radius:99px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;border-radius:99px}
+/* setup */
+.setup{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.setup h1{font-size:clamp(28px,4vw,38px);margin:6px 0 10px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+.choices.two{grid-template-columns:repeat(2,1fr)}
+.choice{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);cursor:pointer}
+.choice input{margin-top:4px;accent-color:var(--teal)}
+.choice:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+.choice b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.choice span span{font-size:13px;color:var(--muted)}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{padding:0}
+ul.rules{margin:8px 0 0;padding-left:20px} ul.rules li{margin:4px 0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--muted)}
+/* exam */
+.testlayout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+.qbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.timer{font-family:var(--mono);font-size:22px;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.progress{flex:1;min-width:120px;height:6px;background:var(--teal-soft);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--teal)}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--teal-soft)}
+.qhead h2{font-size:20px}
+.qbody{padding:18px 20px 20px}
+.qtext{font-size:18px;margin:0 0 6px;max-width:72ch}
+.qhint{font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.opt .box{flex:none;width:20px;height:20px;margin-top:2px;border:2px solid var(--muted);background:var(--surface);display:grid;place-items:center}
+.opt.radio .box{border-radius:50%} .opt.check .box{border-radius:4px}
+.opt[aria-checked="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.opt[aria-checked="true"] .box{border-color:var(--teal);background:var(--teal)}
+.opt[aria-checked="true"] .box::after{content:"";width:8px;height:8px;border-radius:inherit;background:var(--on-accent)}
+.opt .l{font-weight:700;min-width:20px}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.clear{background:none;border:0;color:var(--bad);padding:6px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.spacer{flex:1}
+.flag{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:9px 14px;font-weight:600}
+.flag[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber);color:var(--warn)}
+.fb{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fb .head{padding:12px 16px;font-weight:700}
+.fb .head.ok{background:var(--ok-soft);color:var(--ok)} .fb .head.bad{background:var(--bad-soft);color:var(--bad)}
+.why{padding:4px 16px 14px}
+.why ol{list-style:none;padding:0;margin:6px 0}
+.why li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.why li:last-child{border-bottom:0}
+.why .k{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--teal-soft);color:var(--teal)}
+.why li.good .k{background:var(--ok);color:var(--on-accent)} .why li.mine .k{background:var(--bad);color:var(--on-accent)}
+.why .o{font-weight:600;font-size:14px}
+.why p{margin:2px 0 0;font-size:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:8px}
+.note{border-radius:10px;padding:10px 12px;font-size:14px;border-left:4px solid var(--c)}
+.note b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;color:var(--c)}
+.note{background:var(--bg)}
+.note.rex{--c:var(--teal)} .note.ex{--c:var(--ink)} .note.nu{--c:var(--warn)} .note.tr{--c:var(--bad)} .note.tip{--c:var(--ok)}
+.note.tip p{font-family:var(--mono);font-size:13px}
+.note p{margin:0}
+aside.pal{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px)}
+.pal .grid10{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0;max-height:46vh;overflow:auto;padding:2px}
+.pal button{height:32px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:12px;font-variant-numeric:tabular-nums;position:relative}
+.pal button.ans{background:var(--teal-soft);border-color:var(--teal)}
+.pal button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pal button.ko{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.pal button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.pal button.fl::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.legend{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.banner{border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:600;background:var(--warn-soft);color:var(--warn)}
+/* results */
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring{width:132px;height:132px;flex:none}
+.score h2{font-size:28px}
+.recos{display:grid;gap:10px}
+.reco{border-left:4px solid var(--c,var(--teal));background:var(--bg);border-radius:8px;padding:10px 14px}
+.reco b{display:block}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.review{display:grid;gap:14px}
+/* traps */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input{flex:1;min-width:200px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.traps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.trap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.trap .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.trap .myth{font-weight:600;color:var(--bad)}
+.trap .myth::before{content:"Trap · ";font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.trap .truth::before{content:"Scrum Guide · ";font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.trap .tipx{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.trap p{margin:0}
+/* cheat sheet */
+.cs h3{font-size:18px;margin-bottom:8px}
+.cs ul{margin:0;padding-left:18px} .cs li{margin:3px 0;font-size:15px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px}
+.kv dt{font-weight:700} .kv dd{margin:0}
+.big{font-family:var(--mono);font-size:15px;background:var(--amber-soft);border-radius:8px;padding:8px 10px;margin-top:8px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);max-width:440px;padding:22px}
+dialog::backdrop{background:rgba(5,15,13,.55)}
+.kbd{font-size:12px;color:var(--muted)}
+@media (max-width:880px){
+ .setup{grid-template-columns:1fr}
+ .testlayout{grid-template-columns:minmax(0,1fr)}
+ aside.pal{position:static;order:-1}
+ .pal .grid10{grid-template-columns:repeat(10,1fr);max-height:none}
+}
+@media (max-width:520px){
+ .choices{grid-template-columns:1fr}
+ .choices.two{grid-template-columns:1fr}
+ .pal .grid10{grid-template-columns:repeat(8,1fr)}
+ .qbody{padding:14px}
+ .qtext{font-size:17px}
+}
+@media (prefers-reduced-motion:no-preference){ .progress i,.bar i{transition:width .3s ease} }
+</style>
+
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><small>PSM I · Zero to Hero · Final Exam series</small><strong>PSM I Final Exam 2</strong></div>
+  <nav class="tabs" aria-label="Sections">
+   <a href="#exam" data-tab="exam">Exam</a>
+   <a href="#traps" data-tab="traps">Top 40 traps</a>
+   <a href="#cheatsheet" data-tab="cheatsheet">Cheat sheet</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap" id="app"></main>
+<dialog id="confirm">
+ <h3 id="cfTitle">Submit the exam?</h3>
+ <p id="cfText" class="muted"></p>
+ <div class="actions"><button class="btn ghost" id="cfNo" type="button">Keep working</button><button class="btn" id="cfYes" type="button">Submit and see results</button></div>
+</dialog>
+
+<script>
+const CFG = {"key":"2","title":"PSM I Final Exam 2","sub":"Final Exam series · exam 2 of 2","intro":"A second full PSM I simulation in English with 80 different questions. Use it to confirm your level after Final Exam 1: take 30, 50 or 80 questions, in Learn or Exam mode."};
+const QS = [[1,"s","Which statement about the Developers is correct?",["Developers are only the people who write code","Developers are the people in the Scrum Team committed to creating any aspect of a usable Increment each Sprint","Testers and designers form a separate group next to the Developers","Developers report to the Scrum Master"],[1],["'Developer' covers every skill needed: testing, design, analysis, operations.","Correct.","No sub-groups exist in a Scrum Team.","No hierarchy exists in a Scrum Team."],"Teams that keep 'testers' as a separate group often see testing slip to the next Sprint.","A UX designer, a tester and three programmers are all Developers in the same Scrum Team.","The specific skills needed by the Developers are often broad and vary with the domain of work.","'Only those who write code' is a common everyday meaning of 'developer'.","Developer = anyone building the Increment."],[1,"s","For the Product Owner to succeed, what must the entire organization do?",["Give the Product Owner authority over the Developers' assignments","Respect the Product Owner's decisions","Validate the Product Owner's choices in a weekly committee","Let the Scrum Master approve the Product Backlog order"],[1],["The Product Owner does not assign work.","Correct.","A validation committee weakens the Product Owner.","No."],"Product Owners whose decisions are overruled each month stop making them, and the team waits.","A director wants a feature first; she discusses it with the Product Owner, who keeps the final decision.","Decisions are visible in the content and ordering of the Product Backlog and through the inspectable Increment.","'Weekly committee' sounds like good governance.","Respect the Product Owner's decisions."],[1,"m","Which three are Product Owner accountabilities?",["Developing and explicitly communicating the Product Goal","Creating and clearly communicating Product Backlog items","Ordering Product Backlog items","Assigning tasks to the Developers","Running the Daily Scrum","Approving the Definition of Done alone"],[0,1,2],["Correct.","Correct.","Correct.","Developers self-manage.","The Daily Scrum is for the Developers.","The Scrum Team creates the Definition of Done if there is no standard."],"Product Owners who also run the Daily Scrum often turn it into a status report to them.","The Product Owner writes the Product Goal on the team board and refers to it at every Planning.","The fourth accountability: ensuring the Product Backlog is transparent, visible and understood.","Choose exactly three.","Goal · Items · Order · Transparency."],[1,"s","Within a Scrum Team, there are:",["No sub-teams or hierarchies","Sub-teams only when the team exceeds 10 people","A hierarchy led by the Scrum Master","Sub-teams organized by specialty"],[0],["Correct.","Too large → multiple Scrum Teams, not sub-teams.","No.","No."],"Specialty sub-teams inside a Scrum Team recreate hand-offs and waiting.","Ten people on one team plan and work together as one unit.","A Scrum Team is a cohesive unit of professionals focused on one objective at a time.","The '10 people' option mixes a true number with a false rule.","No sub-teams, no hierarchy."],[1,"s","What does 'cross-functional' mean for a Scrum Team?",["Every member has every skill","The members have all the skills necessary to create value each Sprint","Each member rotates roles every Sprint","Members come from several departments and report to their managers"],[1],["Collective, not individual.","Correct.","No.","Reporting lines are not the point."],"Teams missing one key skill (for example database) wait every Sprint on another team.","The team includes a data engineer so it no longer waits for the central data team.","Cross-functional is a property of the team as a whole.","'Every member has every skill' sounds ideal but is not required.","Skills of the team, not of each person."],[1,"tf","True or False: The Product Owner or the Scrum Master may also work as Developers on Sprint Backlog items.",["True","False"],[0],["Correct. If they actively work on Sprint Backlog items, they participate as Developers.","Incorrect. The Scrum Guide explicitly covers this case."],"In small teams, a Scrum Master who also tests is common. The risk is losing time for the Scrum Master accountability.","The Product Owner prepares test data for an item and joins the Daily Scrum as a Developer that week.","They keep their own accountability while working as Developers.","Many think accountabilities are exclusive.","Working on items → participates as Developer."],[1,"s","Who is accountable for establishing Scrum as defined in the Scrum Guide?",["The Product Owner","The Scrum Master","The Developers","The Agile Center of Excellence"],[1],["No.","Correct.","No.","Not a Scrum accountability."],"When nobody owns the framework, events slowly disappear one by one.","The Scrum Master explains why the Retrospective cannot be skipped and helps make it valuable.","The Scrum Master helps everyone understand Scrum theory and practice, within the team and the organization.","Central agile offices exist in many companies but are not part of Scrum.","Establish Scrum → Scrum Master."],[1,"s","A Developer is an expert in testing. Which title does this person hold in the Scrum Team?",["Tester","QA Developer","Developer","Quality Owner"],[2],["No titles other than Developer.","Not a Scrum title.","Correct.","Not a Scrum accountability."],"Titles inside the team often create 'it's not my job' reactions at the end of a Sprint.","The testing expert pairs with colleagues to automate tests and helps everyone test.","Skills differ; the accountability is the same.","Familiar job titles are used as distractors.","One title: Developer."],[1,"s","Who can change the order of the Product Backlog?",["The Product Owner, or others the Product Owner delegates to while remaining accountable","Any stakeholder with a business need","The Developers, when they finish early","The Scrum Master, to protect the team"],[0],["Correct.","Stakeholders influence by convincing the Product Owner.","No.","No."],"When ordering is shared by many, the backlog loses its strategy.","A business analyst updates the order following the Product Owner's guidance; the Product Owner stays accountable.","Ordering reflects the Product Owner's decisions.","'Any stakeholder' sounds customer-focused.","Order → Product Owner (may delegate)."],[1,"s","Three Scrum Teams work on the same product. How many Product Owners should there be?",["One per team","One","One per team plus a chief Product Owner","It depends on the size of the backlog"],[1],["No: one product, one Product Owner.","Correct.","Adding a hierarchy of Product Owners is not in Scrum.","No."],"Several Product Owners on one product usually create competing priorities.","One Product Owner works with three Scrum Teams on one Product Backlog.","Multiple Scrum Teams on one product share the same Product Owner, Product Backlog and Product Goal.","'One per team' is the most common scaling mistake.","One product, one Product Owner."],[2,"s","What is the timebox of the Daily Scrum?",["15 minutes for a one-month Sprint, shorter for shorter Sprints","15 minutes","15 minutes per Developer","30 minutes"],[1],["Trap: only Planning, Review and Retrospective get shorter with shorter Sprints.","Correct.","No.","No."],"A strict 15 minutes keeps the Daily focused on planning, not problem-solving.","The Developers stand at the board at 9:00 and are done at 9:13.","The Daily Scrum is always 15 minutes, whatever the Sprint length.","Option A mixes a true number with a false rule.","Daily = 15 minutes, always."],[2,"s","For a one-month Sprint, what is the timebox of the Sprint Review?",["2 hours","3 hours","4 hours","8 hours"],[2],["No.","Retrospective.","Correct.","Planning."],"Reviews that run long usually lack preparation, not time.","A two-week Sprint Review usually takes around 2 hours.","For shorter Sprints, the event is usually shorter.","The 3-hour option is the Retrospective timebox.","8 · 4 · 3 · 15."],[2,"s","For a one-month Sprint, what is the timebox of the Sprint Retrospective?",["1 hour","2 hours","3 hours","4 hours"],[2],["No.","No.","Correct.","Review."],"Short Retrospectives (30 minutes for two-week Sprints) often produce only surface ideas.","A team uses 90 minutes for its two-week Sprint Retrospective.","Timeboxes are maximums.","Mixing Review and Retrospective timeboxes.","Retro = 3 h max."],[2,"s","When must the Sprint Goal be finalized?",["Before Sprint Planning begins","Prior to the end of Sprint Planning","By the first Daily Scrum","Any time during the Sprint"],[1],["The Product Owner proposes, but the Scrum Team defines it during Planning.","Correct.","Too late.","No: it is fixed during the Sprint."],"Sprint Goals written after the Sprint starts become a description of whatever was done.","At the end of Planning, the board shows: 'Sprint Goal: customers can see their payment history.'","The Product Owner proposes how the product could increase its value; the whole Scrum Team defines the Sprint Goal.","'Before Planning' sounds well prepared.","Sprint Goal: finalized by the end of Planning."],[2,"m","Which two are inspected during the Sprint Retrospective?",["Individuals and interactions","The Definition of Done","Individual performance ratings","The company budget"],[0,1],["Correct.","Correct.","No appraisal in Scrum events.","Outside the team's scope."],"Teams that review their Definition of Done in every Retrospective steadily raise quality.","The team adds 'peer review on every change' to its Definition of Done.","Also inspected: processes and tools.","'Individuals' in the Scrum Guide does not mean individual performance.","Individuals · interactions · processes · tools · DoD."],[2,"s","What is the outcome of Sprint Planning?",["A Sprint Backlog with a Sprint Goal","A release plan","An updated Definition of Done","A signed scope agreement"],[0],["Correct.","Not in the Scrum Guide.","Usually updated at the Retrospective.","No contract in Scrum."],"Teams that leave Planning with only a list of items, without a goal, struggle to make trade-offs mid-Sprint.","Planning ends with the Sprint Goal, eight items and the first tasks for each.","Sprint Goal + selected items + plan = Sprint Backlog.","'Scope agreement' sounds like contract language.","Planning → Sprint Backlog."],[2,"s","Mid-Sprint, the Product Owner wants to add a small urgent item that does not endanger the Sprint Goal. What happens?",["It is never allowed during the Sprint","The Developers may add it after discussing with the Product Owner, as long as the Sprint Goal is not endangered","The Sprint must be cancelled","The Scrum Master decides"],[1],["Scope can be clarified and renegotiated during the Sprint.","Correct.","Cancellation is only for an obsolete Sprint Goal.","No."],"Strict 'no change' rules frustrate stakeholders; uncontrolled changes break the Sprint Goal. The rule is in between.","The Developers accept the urgent tax change because they have capacity and it does not affect the Sprint Goal.","The Sprint Backlog belongs to the Developers; they agree on the change with the Product Owner.","'Never allowed' is an absolute and false.","Change OK if Sprint Goal safe."],[2,"s","The Developers achieve the Sprint Goal before the end of the Sprint. What happens?",["The Sprint ends early","The Sprint continues; the Developers work with the Product Owner on additional valuable work","The next Sprint starts immediately","The team takes the remaining days off"],[1],["The Sprint length is fixed.","Correct.","The Sprint length is fixed.","Not a Scrum rule."],"Teams that end Sprints early lose a stable rhythm and their forecasts become harder.","The Developers pull the next item from the Product Backlog after a quick talk with the Product Owner.","A Sprint has a fixed length; only cancellation shortens it.","'Sprint ends early' seems efficient.","Fixed length, keep delivering value."],[2,"s","Why are Scrum events ideally held at the same time and place?",["To satisfy management reporting","To reduce complexity","To make stakeholder attendance mandatory","Because the Scrum Master books the room"],[1],["No.","Correct.","No.","No."],"A stable rhythm removes the need for many extra meetings.","The team holds its Daily Scrum at 9:00 every day in the same place.","Events are used to create regularity and to minimize the need for meetings not defined in Scrum.","Practical reasons (room booking) are not the Scrum reason.","Same time, same place → less complexity."],[2,"tf","True or False: The Sprint Review should never be considered a gate to releasing value.",["True","False"],[0],["Correct. Wording of the Scrum Guide.","Incorrect."],"Teams that release only after the Review lose up to a Sprint of value.","A Done fix is released on Tuesday, then shown at Friday's Review.","An Increment may be delivered to stakeholders before the end of the Sprint.","Many organizations still use the Review as a sign-off.","Review ≠ gate."],[2,"s","Who participates in the Sprint Retrospective?",["The Developers only","The Scrum Team","The Scrum Master and management","The stakeholders"],[1],["The Product Owner is part of the Scrum Team and attends.","Correct.","Management is not part of the Retrospective.","No."],"Excluding the Product Owner from the Retrospective often hides problems in the team–PO relationship.","The Product Owner shares that unclear items slowed the team, and commits to earlier refinement.","The whole Scrum Team inspects how the last Sprint went.","'Developers only' is a common misunderstanding.","Retro → whole Scrum Team."],[2,"s","Which statement best describes the Sprint?",["A fixed-length event where ideas are turned into value","A phase to design the full solution","A period after which stakeholders sign off on scope","A buffer between two releases"],[0],["Correct.","Design happens in every Sprint as needed.","No sign-off in Scrum.","No."],"Sprints used as 'design phases' produce documents but no Increment.","In two weeks, the team turns 'pay a bill by mobile money' into a working, released feature.","Sprints are the heartbeat of Scrum.","Phase-based options come from waterfall thinking.","Sprint: ideas → value."],[3,"s","Self-managing means the Scrum Team internally decides:",["Who does what, when, and how","Only how to implement the work","What the Product Goal should be","Who joins or leaves the organization"],[0],["Correct.","Too narrow: that was closer to 'self-organizing' (2017).","The Product Goal belongs to the Product Owner.","Outside the team's scope."],"Teams that only decide 'how' often wait for others to decide 'who' and 'when'.","The Developers decide who pairs with the new joiner this Sprint.","The Product Owner keeps the ordering of the Product Backlog.","'Only how' is a partial truth.","Who, what, when, how."],[3,"s","A manager wants to assign specific items to specific Developers. What should the Scrum Master do?",["Accept, since the manager knows everyone's skills","Explain that the Developers self-manage and decide who works on what","Let the Product Owner assign instead","Assign the items personally to avoid conflict"],[1],["This breaks self-management.","Correct.","The Product Owner does not assign either.","No."],"Managers usually accept the change once they see the team deliver better without assignments.","The Scrum Master invites the manager to the Sprint Review to see results instead of task lists.","The Scrum Master removes organizational barriers to self-management.","'Knows the skills' sounds reasonable.","Developers decide who does what."],[3,"s","During the Sprint, who adapts the plan to achieve the Sprint Goal?",["The Scrum Master","The Product Owner","The Developers","The stakeholders"],[2],["No.","The Product Owner clarifies and renegotiates scope, but does not adapt the plan.","Correct.","No."],"Teams that wait for someone else to adapt the plan lose days every Sprint.","The Developers reshuffle tasks after one of them falls sick.","The Daily Scrum is one formal moment; adaptation can happen any time.","'Product Owner' is tempting because scope involves them.","Plan → Developers, every day."],[3,"tf","True or False: Self-managing teams do not need a Sprint Goal because they decide everything themselves.",["True","False"],[1],["Incorrect.","Correct. The Sprint Goal gives the team focus and a reason to work together."],"Teams without a Sprint Goal often finish many tasks but deliver little value.","Sprint Goal: 'New customers can register in under two minutes.'","Self-management works within boundaries: Sprint Goal, Definition of Done, timeboxes.","'Decide everything' is an exaggeration.","Self-managing ≠ no goal."],[3,"s","Two Developers disagree strongly about a technical approach. What should the Scrum Master do first?",["Decide the approach to keep the Sprint on track","Let the Developers work it out, facilitating if needed","Escalate to their line manager","Ask the Product Owner to choose"],[1],["Deciding for them weakens self-management.","Correct.","Escalation comes last.","The Product Owner does not decide technical questions."],"A quick spike to test both approaches often ends the debate with evidence.","The Developers agree to build a one-day prototype of each option.","Facilitation is not arbitration.","'Decide to keep on track' sounds responsible.","First → let the team self-manage."],[4,"s","Where is progress toward the Product Goal inspected?",["At the Daily Scrum","At the Sprint Review","At the Sprint Retrospective","Only at release time"],[1],["The Daily Scrum inspects progress toward the Sprint Goal.","Correct.","The Retrospective is about improving the way of working.","Too late."],"Showing a simple burn-up at each Review keeps stakeholders aligned on the Product Goal.","At the Review, the Product Owner shows that 60% of the Product Goal scope is Done.","Daily → Sprint Goal; Review → Product Goal.","Mixing Sprint Goal and Product Goal.","Product Goal progress → Review."],[4,"s","Management wants to compare the velocity of different teams. What is the best response?",["Agree, since it drives performance","Explain that velocity is team-specific and suggest looking at outcomes and value instead","Normalize story points across teams","Ask the Scrum Master to calculate it"],[1],["Comparisons push teams to inflate estimates.","Correct.","Normalization destroys the purpose of relative sizing.","No."],"Within one quarter of comparing velocities, most organizations see story point inflation.","The Scrum Master proposes to track customer usage and lead time instead.","Velocity is not in the Scrum Guide; it is a team's planning aid.","'Normalize' sounds like a technical fix.","Never compare velocities."],[4,"tf","True or False: Multiple releases within a single Sprint are allowed.",["True","False"],[0],["Correct.","Incorrect."],"Continuous delivery teams often release several times per day while using Scrum.","The team releases on day 2, day 6 and day 9 of a two-week Sprint.","An Increment may be delivered before the end of the Sprint.","Many think 'one Sprint = one release'.","Release any time once Done."],[4,"s","What is a forecast in Scrum?",["A guaranteed commitment","A projection based on what has happened, revisited as the work emerges","A contract with stakeholders","A plan that must not change"],[1],["No guarantee in complex work.","Correct.","No.","No."],"Stakeholders trust forecasts that are updated honestly more than plans that are defended.","'At the current pace, we expect to finish in 4 to 6 Sprints.'","The Scrum Guide 2020 replaced 'forecast' with the Sprint Goal as the Sprint commitment.","'Guaranteed' is an absolute.","Forecast = projection, not promise."],[4,"s","Which statement about cumulative flow diagrams is true?",["They are a required Scrum artifact","They can help visualize flow and forecast, but do not replace empiricism","The Scrum Master must update them daily","They directly measure customer value"],[1],["Not an artifact.","Correct.","No obligation.","They measure work, not value."],"A widening band on a cumulative flow diagram usually reveals a bottleneck, such as testing.","The team sees a growing 'in review' band and decides to limit work in progress.","Burn-downs, burn-ups and cumulative flows are named as useful practices.","'Required artifact' sounds official.","Useful, not required."],[5,"s","The organization has a Definition of Done standard. What must the Scrum Team do?",["Follow it as a minimum","Replace it with its own","Follow it only for release Sprints","Ask the Product Owner to approve each change"],[0],["Correct.","The standard applies.","No release Sprints.","No."],"Teams that weaken an organizational standard usually get blocked later by audit or security.","The team follows the bank's standard and adds performance tests.","Teams may make it stricter.","'Replace' suggests self-management.","Standard = minimum."],[5,"s","To meet the Sprint Goal, the Developers want to skip automated tests required by the Definition of Done. What should happen?",["Allow it once if the Product Owner agrees","Keep the Definition of Done and renegotiate scope with the Product Owner","Skip the tests and add a technical debt item","Let the Scrum Master decide"],[1],["Quality does not decrease, even with the Product Owner's agreement.","Correct.","This creates debt and an undone Increment.","No."],"'Just this once' becomes a habit; quality debt grows faster than any team can repay it.","The team drops one secondary item and keeps all tests.","Fixed goal, fixed quality, flexible scope.","'Technical debt item' looks transparent but still breaks the Definition of Done.","Never lower the DoD."],[5,"s","Which statement about the Definition of Done and acceptance criteria is true?",["They are the same thing","The Definition of Done applies to all items; acceptance criteria are specific to an item","Acceptance criteria replace the Definition of Done for complex items","The Product Owner writes the Definition of Done; Developers write acceptance criteria"],[1],["No.","Correct.","No.","No."],"Teams that rely only on acceptance criteria often forget non-functional quality like security.","The item 'pay by card' has criteria about card types; the Definition of Done adds tests and security scan.","Acceptance criteria are a complementary practice.","Option D sounds like a neat split of work.","DoD: all · criteria: one."],[5,"s","When is an Increment born?",["When a Product Backlog item meets the Definition of Done","At the Sprint Review","When it is released","At the end of the Sprint"],[0],["Correct.","The Review presents Increments; it does not create them.","Release is a separate decision.","An Increment can exist any time during the Sprint."],"Thinking 'Increment = end of Sprint' delays integration and testing.","On day 4, an item meets the Definition of Done: an Increment exists.","Wording of the Scrum Guide: 'an Increment is born'.","'At the Review' is the most frequent wrong answer.","Meets DoD → Increment."],[5,"tf","True or False: Undone work may be demonstrated at the Sprint Review if it is clearly labeled as unfinished.",["True","False"],[1],["Incorrect.","Correct. Work that does not meet the Definition of Done cannot be released or even presented at the Sprint Review."],"Showing labeled unfinished work still creates expectations; stakeholders remember the demo, not the label.","The team mentions the unfinished item when discussing the Product Backlog, without demonstrating it.","Discussing undone work for transparency is fine; presenting it as part of the Increment is not.","'Clearly labeled' makes the option sound honest.","Not Done → not presented."],[5,"s","Who is required to conform to the Definition of Done?",["The Developers","The Product Owner only","The Scrum Master","The stakeholders"],[0],["Correct.","No.","No.","No."],"Developers who apply the Definition of Done consistently make release decisions easy.","A Developer refuses to mark an item Done until the security scan passes.","The Developers are required to conform to the Definition of Done.","'The Product Owner' is tempting because they care about quality.","Conform → Developers."],[6,"s","What is the stakeholders' role during the Sprint Review?",["To formally approve the Increment","To collaborate with the Scrum Team on what to do next","To evaluate individual Developers","To set the Sprint Goal for the next Sprint"],[1],["Not a gate.","Correct.","No.","Set by the Scrum Team at Sprint Planning."],"Reviews where stakeholders speak more than the team are usually the most useful.","A sales manager explains a new competitor offer; the Product Owner adapts the backlog.","The Product Backlog may be adjusted to meet new opportunities.","'Approve' suggests a contract.","Collaborate, don't approve."],[6,"s","Who is accountable for ensuring that stakeholders understand the Product Backlog?",["The Scrum Master","The Product Owner","The Developers","Senior management"],[1],["The Scrum Master may help, but the accountability is the Product Owner's.","Correct: transparent, visible and understood.","No.","No."],"Product Backlogs visible only in a tool few stakeholders can access are rarely understood.","The Product Owner shares the top of the backlog at each Review and explains the order.","The Scrum Master facilitates stakeholder collaboration as requested or needed.","'Scrum Master' is tempting because of facilitation.","Backlog understood → Product Owner."],[6,"s","Stakeholders complain they never see the product until the end of the release. What should the Scrum Master suggest?",["Invite key stakeholders to the Sprint Review and release Done Increments more often","Send weekly status reports","Let stakeholders attend the Daily Scrum","Change nothing; the release date is fixed"],[0],["Correct.","Reports don't show the product.","The Daily Scrum is for the Developers.","No."],"Inviting just two key users to each Review often changes the whole product direction.","Two branch managers join the Review and try the new app on their phones.","Early and frequent feedback reduces risk.","'Daily Scrum' looks like more transparency.","Review + frequent releases."],[6,"tf","True or False: Stakeholders should attend the Daily Scrum to stay informed.",["True","False"],[1],["Incorrect.","Correct. The Daily Scrum is an event for the Developers."],"Stakeholders at the Daily Scrum often turn it into a reporting session.","Stakeholders see progress at the Review and on the visible Product Backlog.","Transparency is achieved through artifacts and the Review, not by attending the Daily.","'Stay informed' sounds like transparency.","Daily → Developers only."],[7,"s","The Product Owner struggles to write clear Product Backlog items. How can the Scrum Master help?",["Write the items for the Product Owner","Help find techniques for effective Product Backlog management and clear items","Ask the Developers to take over the Product Backlog","Escalate to management to replace the Product Owner"],[1],["Creates dependency.","Correct.","No.","Premature."],"A one-hour slicing workshop often helps more than months of rewriting items.","The Scrum Master introduces story mapping with the Product Owner.","The Scrum Master serves the Product Owner as well as the team.","'Write the items' looks helpful.","Help find techniques."],[7,"s","Which question is the best example of coaching?",["Why didn't you finish the item?","What options do you see to reach the Sprint Goal?","Can you get it done by tomorrow?","Shall I talk to the Product Owner for you?"],[1],["Accusing tone.","Correct: open and solution-focused.","Closed and directive.","Creates dependency."],"Replacing 'why' with 'what' in questions reduces defensiveness.","'What would help you most right now?'","Open questions, no judgment.","Closed questions look efficient.","Open, solution-focused."],[7,"s","The Developers face a problem they can solve themselves. What should the Scrum Master do first?",["Solve it immediately","Escalate to management","Let the Developers handle it, coaching if needed","Cancel the Sprint"],[2],["Creates dependency.","Premature.","Correct.","No."],"Scrum Masters who solve everything become a bottleneck.","The Scrum Master asks: 'Who in the team has done something similar before?'","Impediments are what the team cannot solve alone.","'Solve it immediately' looks responsive.","Team first, coach second."],[7,"m","Which two are ways the Scrum Master serves the Scrum Team?",["Coaching the team members in self-management and cross-functionality","Causing the removal of impediments to the team's progress","Assigning tasks to balance workload","Approving the Developers' estimates"],[0,1],["Correct.","Correct.","Developers self-manage.","Developers own sizing."],"Teams coached on cross-functionality often reduce hand-offs within a few Sprints.","The Scrum Master organizes pairing so a second Developer learns database work.","Also: helping focus on high-value Increments that meet the Definition of Done.","'Balance workload' sounds caring.","Coach · remove impediments."],[7,"s","An executive asks the Scrum Master to make all teams adopt Scrum faster. What is the best approach?",["Set deadlines for each team","Plan and advise Scrum implementations and help employees and stakeholders understand an empirical approach","Replace the Product Owners","Hire more Scrum Masters immediately"],[1],["Mandates without understanding rarely last.","Correct.","No.","Not the first step."],"Adoptions forced by deadline often keep the vocabulary and lose the practice.","The Scrum Master runs a session with directors on empiricism and funding by product.","The Scrum Master leads, trains and coaches the organization in its Scrum adoption.","'Set deadlines' sounds decisive.","Advise, train, coach the organization."],[8,"s","Scrum uses an iterative, incremental approach to:",["Maximize resource utilization","Optimize predictability and control risk","Remove the need for planning","Guarantee delivery of the full scope"],[1],["Not the goal.","Correct.","No.","No."],"Short iterations turn big unknowns into small, visible risks.","After each Sprint the team updates its forecast with real data.","Only what has already happened can be used for decisions.","'Maximize utilization' is a classic efficiency trap.","Predictability + risk control."],[8,"s","Inspection should be:",["As frequent as possible, even if it disrupts the work","Frequent and diligent, without getting in the way of the work","Performed only by the Scrum Master","Done once at the end of each release"],[1],["Too frequent disrupts work.","Correct.","No.","Too rare."],"Daily status meetings with managers on top of Scrum events usually add inspection without value.","The team inspects its build status continuously but plans only at the Daily Scrum.","Scrum events provide the cadence for inspection.","'As frequent as possible' sounds rigorous.","Diligent, not disruptive."],[8,"s","Which kind of problem is Scrum designed for?",["Simple, repetitive problems","Complex problems where more is unknown than known","Problems with fully known requirements","Software problems only"],[1],["No.","Correct.","No.","Scrum is used in many domains."],"Applying Scrum to simple repetitive work often feels heavy; a checklist may be enough.","A new digital service with uncertain demand is a typical complex problem.","Complex ≠ complicated.","'Software only' is an outdated belief.","Complex → Scrum."],[8,"s","Adapting quickly is harder when:",["The team uses short Sprints","The people involved are not empowered or self-managing","The Product Backlog is ordered","Stakeholders attend the Sprint Review"],[1],["The opposite.","Correct: wording of the Scrum Guide.","No.","No."],"Teams that need three approvals to change a test environment cannot adapt in days.","The team can change its tools without waiting for a committee.","Empowerment + self-management = fast adaptation.","Distractors describe good practices.","Empowered teams adapt fast."],[8,"tf","True or False: Transparency means that only the Scrum Master needs to see the work.",["True","False"],[1],["Incorrect.","Correct. The process and work must be visible to those performing the work as well as those receiving it."],"Boards visible only to the Scrum Master usually stop being updated.","The team board is visible to the Product Owner and stakeholders.","Transparency enables inspection by everyone concerned.","'Only' is an absolute.","Visible to doers and receivers."],[8,"s","Which statement best describes empiricism?",["Knowledge comes from experience and decisions are based on what is observed","Experts decide the plan up front","Decisions follow the most detailed estimates","Each team member decides alone"],[0],["Correct.","Not empiricism.","Not empiricism.","No."],"Teams that test assumptions with small releases avoid building large features nobody uses.","The team releases a simple version to 100 users before building the full feature.","Empiricism works with transparency, inspection and adaptation.","Expert-based options sound safe.","Observe, decide, verify."],[8,"s","A team hides incomplete work to look good at the Sprint Review. Which pillar is mainly violated?",["Transparency","Inspection","Adaptation","Focus"],[0],["Correct.","Inspection still happens but on false information.","Adaptation is affected later.","Focus is a value, not a pillar."],"Hidden undone work usually returns as production incidents.","The team shows what is Done and openly lists what is not.","Without transparency, inspection is misleading.","'Focus' mixes values and pillars.","Hiding → transparency violated."],[9,"s","What does the Sprint Backlog consist of?",["The Sprint Goal, the selected Product Backlog items, and the plan for delivering them","Only the selected items","The tasks the Scrum Master assigns","The Product Goal and the Sprint Goal"],[0],["Correct.","Incomplete.","No.","No."],"A visible Sprint Goal on the board makes trade-offs easy when the Sprint gets tight.","The board shows the goal, the items and the tasks under each item.","A real-time picture, updated during the Sprint.","'Only items' is incomplete.","Goal + items + plan."],[9,"s","What is the commitment for the Increment?",["The Sprint Goal","The Product Goal","The Definition of Done","Acceptance criteria"],[2],["Sprint Backlog.","Product Backlog.","Correct.","Complementary practice."],"Clear Definitions of Done make release decisions simple and quick.","'Done' includes peer review, automated tests and deployment to staging.","An Increment is born when an item meets the Definition of Done.","Acceptance criteria look like a commitment.","Increment → DoD."],[9,"s","How many Product Goals can a Scrum Team pursue at a time?",["One per Sprint","One","As many as there are stakeholders","One per Scrum Team on the product"],[1],["The Sprint Goal changes each Sprint; the Product Goal is long term.","Correct.","No.","Teams on one product share the same Product Goal."],"Products with several parallel goals usually make slow progress on all of them.","Product Goal: 'Become the first choice for school fee payments.'","The team must fulfill or abandon one objective before taking on the next.","'One per Sprint' confuses Sprint and Product Goals.","One Product Goal at a time."],[9,"s","Who can change the Sprint Backlog during the Sprint?",["The Product Owner","The Developers","The Scrum Master","Anyone on the Scrum Team"],[1],["The Product Owner renegotiates scope with the Developers but does not change their plan directly.","Correct.","No.","No."],"When others edit the Sprint Backlog, Developers stop trusting it.","The Developers add a task after discovering a missing database index.","By and for the Developers.","'Anyone on the Scrum Team' sounds inclusive.","Sprint Backlog → Developers."],[9,"m","Which two statements describe the Product Backlog?",["It is emergent","It is ordered","It is fixed after the first Sprint","It is owned by the Developers"],[0,1],["Correct.","Correct.","No.","The Product Owner is accountable for it."],"Backlogs frozen after Sprint 1 make Sprint Reviews pointless.","New items appear after each Review; the Product Owner reorders the list.","It is the single source of work undertaken by the Scrum Team.","'Fixed' is tempting for contract-driven projects.","Emergent, ordered."],[9,"s","What is the Product Goal?",["A future state of the product that serves as a target for the Scrum Team","The goal of a single Sprint","A release date","A list of features"],[0],["Correct.","That is the Sprint Goal.","No.","No."],"A clear Product Goal helps the Product Owner say no to unrelated requests.","'Cut the time to pay a bill from 10 minutes to 1 minute.'","The Product Goal is the long-term objective for the Scrum Team.","'Release date' sounds like a target.","Product Goal = future state."],[9,"tf","True or False: The Sprint Backlog is updated throughout the Sprint as more is learned.",["True","False"],[0],["Correct.","Incorrect."],"Static Sprint Backlogs usually mean the board no longer reflects reality.","The Developers add, split and remove tasks every day.","It is a highly visible, real-time picture of the work.","Some think the Sprint Backlog is frozen after Planning.","Updated continuously."],[9,"s","What is the purpose of each artifact's commitment?",["To provide focus and transparency against which progress can be measured","To create a contractual sign-off","To reduce the number of meetings","To replace the Definition of Done"],[0],["Correct.","No contract.","No.","No."],"Teams that know their three commitments rarely argue about what 'progress' means.","Sprint Goal for the Sprint, Product Goal for the product, Definition of Done for quality.","Commitments reinforce empiricism and the Scrum values.","'Sign-off' sounds like governance.","Commitments = measure progress."],[10,"s","The Sprint Retrospective keeps running over its timebox. What should the Scrum Master do?",["Extend the timebox, since improvement matters most","Help the team stay within the timebox, for example with visible time and focused techniques","Skip the next Retrospective","Run it alone and share the conclusions"],[1],["Timeboxes are maximums.","Correct.","No.","No."],"A visible timer and a clear agenda usually solve overruns.","The Scrum Master uses a three-step agenda: gather data, generate insights, decide actions.","Events should be positive, productive and kept within the timebox.","'Improvement matters most' sounds right.","Keep within the timebox."],[10,"s","During Sprint Planning, two people do all the talking while others stay silent. What is the best facilitation approach?",["Let the two experts decide","Use techniques that give everyone a voice, such as small-group discussions","Ask the Product Owner to decide","End the meeting early"],[1],["Loses collective intelligence.","Correct (for example 1-2-4-All).","No.","No."],"Silent techniques often reveal risks that the loudest people missed.","The team sizes items with planning poker so everyone shows a number at once.","Facilitation techniques are complementary practices.","'Experts decide' sounds efficient.","Give everyone a voice."],[10,"s","During the Sprint Review, the discussion drifts into technical design for an hour. What should the Scrum Master do?",["Let it continue","Help refocus on the outcome and next steps, and suggest a separate session for design","End the Review","Ask the Product Owner to decide the design"],[1],["The purpose of the Review would not be reached.","Correct.","No.","Design is the Developers' decision."],"A visible agenda with the Review's purpose keeps the group on track.","'Let's park the design topic and come back to what we learned for the backlog.'","Facilitation keeps the event focused on its purpose.","'Let it continue' respects self-management but not the event's purpose.","Refocus on purpose."],[10,"tf","True or False: Facilitation means the Scrum Master decides when the group cannot agree.",["True","False"],[1],["Incorrect.","Correct. A facilitator helps the group decide; it does not decide for it."],"Teams whose Scrum Master always decides stop debating.","The Scrum Master proposes a decision technique (for example fist of five).","Neutral on content, firm on process.","'Decide' sounds like leadership.","Facilitate, don't decide."],[11,"s","Under pressure, the Developers refuse to add work that would endanger the Sprint Goal. Which value does this best show?",["Openness","Courage","Respect","Focus"],[1],["Relevant, but less central.","Correct: doing the right thing despite pressure.","Less directly related.","Partly."],"Teams that say 'no' with options ('not this Sprint, but next') keep stakeholder trust.","'We can do it next Sprint, or drop item 4 now. Which do you prefer?'","Courage: do the right thing and work on tough problems.","Several values apply; choose the most direct.","Say no → courage."],[11,"s","When the Scrum values are lived, what do they build?",["Velocity","Trust","Hierarchy","Documentation"],[1],["No.","Correct.","No.","No."],"Trust grows when what is said at the Review matches what is delivered.","Stakeholders stop asking for daily updates after months of honest Reviews.","The empirical pillars come to life.","No real distractor here; read the question.","Values → trust."],[11,"s","The Developers share honestly with stakeholders the challenges they meet. Which value is this?",["Openness","Focus","Commitment","Respect"],[0],["Correct.","No.","No.","No."],"Teams that share problems early get help early.","'The payment provider's API is unstable; here is what we are doing about it.'","Openness: about the work and the challenges.","Transparency (a pillar) is not in the options; don't look for it.","Share challenges → openness."],[11,"s","Respect in Scrum means:",["Respecting each other to be capable, independent people","Following the hierarchy","Avoiding any disagreement","Respecting the plan at all costs"],[0],["Correct.","No hierarchy in the team.","Healthy disagreement is needed.","Plans change with learning."],"Respect shows when people trust colleagues to make decisions in their area.","Developers trust the Product Owner's ordering; the Product Owner trusts their technical choices.","Respect is mutual between all Scrum Team members.","'Avoiding disagreement' sounds polite.","Capable, independent people."],[11,"tf","True or False: Commitment means the Developers must deliver every selected item, whatever happens.",["True","False"],[1],["Incorrect.","Correct. Commitment is to achieving goals and supporting each other, not to a fixed list."],"Teams pushed to deliver all items regardless of learning usually cut quality.","The team commits to the Sprint Goal and drops a low-value item to protect it.","Commitment ≠ promise of scope.","'Whatever happens' is an absolute.","Commit to goals, not to a list."],[12,"s","What are typical attributes of a Product Backlog item?",["Description, order and size","Owner, deadline and budget","Priority, assignee and status","Story points and business value only"],[0],["Correct.","No.","No.","Too narrow."],"Adding too many mandatory fields makes refinement slow.","'Pay a bill by mobile money · order 3 · size M.'","Attributes vary with the domain of work.","'Assignee' is a tool field, not a Scrum attribute.","Description · order · size."],[12,"s","What is Product Backlog refinement?",["Breaking down and further defining items into smaller, more precise items","Approving items for the next release","A meeting where the Scrum Master estimates items","Freezing the backlog before a Sprint"],[0],["Correct.","No.","No.","No."],"Refining two Sprints ahead keeps Planning short.","A large item 'online payments' is split into 'card', 'mobile money' and 'bank transfer'.","Refinement is an ongoing activity.","'Approve' and 'freeze' are not Scrum concepts.","Break down and define."],[12,"tf","True or False: The Product Owner may ask the Developers to help refine Product Backlog items.",["True","False"],[0],["Correct.","Incorrect."],"Developers in refinement spot technical risks early.","The Developers split items and size them with the Product Owner.","The Developers who will do the work are responsible for sizing.","Some think refinement is the PO's job alone.","Refinement = PO + Developers."],[12,"s","The Product Owner is unavailable for weeks and the backlog becomes unclear. What should the Scrum Master do?",["Order the backlog personally","Let the Developers decide the order alone","Raise this impediment with the Product Owner and the organization; the PO may delegate but stays accountable","Pause the Sprints"],[2],["Not the Scrum Master's accountability.","No.","Correct.","No."],"An absent Product Owner is one of the top impediments in new Scrum adoptions.","The Scrum Master meets the Product Owner's manager to free up time.","Delegation is allowed; accountability stays.","'Order it personally' looks helpful.","Raise the impediment."],[12,"s","Which item is best ready for selection in Sprint Planning?",["An item that can be Done within one Sprint","An item estimated at three Sprints of work","An item with no description yet","An item waiting for stakeholder approval"],[0],["Correct.","Too large: refine first.","Needs refinement.","No approval step in Scrum."],"Items too big for one Sprint often end the Sprint undone.","A two-day item with clear acceptance examples.","Items that can be Done within one Sprint are deemed ready for selection.","Large items look valuable.","Ready = Done-able in one Sprint."],[13,"s","What does Unrealized Value measure in Evidence-Based Management?",["The value currently delivered to customers","The potential future value that could be realized by meeting all customer needs","The time to deliver new features","The team's ability to innovate"],[1],["Current Value.","Correct.","Time to Market.","Ability to Innovate."],"Products with high unrealized value usually justify more investment.","Market research shows 60% of target customers still pay bills in cash.","Four complementary Key Value Areas.","Each wrong option is another real KVA.","Unrealized = potential."],[13,"s","What does Time to Market measure in Evidence-Based Management?",["The ability to quickly deliver new capabilities or learn from experiments","The budget spent per release","The number of releases per year only","The satisfaction of current customers"],[0],["Correct.","No.","Partial.","Current Value."],"Teams that cut idea-to-release time often learn faster than their competitors.","The team measures lead time from idea to release: 21 days.","Time to Market covers speed of delivery and of learning.","'Releases per year' is only one possible measure.","Speed to deliver and learn."],[13,"s","Who is accountable for maximizing the value of the product?",["The Product Owner","The Scrum Team","The stakeholders","The Developers"],[0],["Correct.","The team creates a valuable Increment; maximizing value is the PO's.","No.","No."],"Value decisions spread across many people usually lead to a feature factory.","The Product Owner drops a low-value request after reviewing usage data.","The Product Owner is accountable for maximizing the value resulting from the Scrum Team's work.","'The Scrum Team' is the most chosen distractor.","Maximize value → Product Owner."],[13,"s","What does Ability to Innovate measure in Evidence-Based Management?",["The effectiveness in delivering new capabilities that might better meet customer needs","The speed of a single release","Current customer satisfaction","The team's velocity"],[0],["Correct.","Time to Market.","Current Value.","Not an EBM area."],"High technical debt is a frequent cause of low ability to innovate.","The team spends 70% of its time on maintenance: its ability to innovate is low.","The four KVAs: Current Value, Unrealized Value, Ability to Innovate, Time to Market.","'Velocity' is not an EBM measure.","Innovate = new capabilities."]];
+const TRAPS = [[1,"The Scrum Master assigns tasks to the Developers.","Developers are self-managing: they decide who does what, when, and how.","Any option where the Scrum Master or Product Owner assigns work is wrong."],[1,"The Product Owner can be a committee.","The Product Owner is one person, not a committee.","A committee can advise; the decision stays with one person."],[1,"A Scrum Team has 3 to 9 Developers.","A Scrum Team is typically 10 or fewer people.","'3 to 9' comes from the 2017 guide. 'Typically' means guideline, not rule."],[1,"There is a Development Team inside the Scrum Team.","There are no sub-teams or hierarchies. The 2020 term is 'Developers'.","Watch for 2017 vocabulary in distractors."],[1,"The Developers alone are accountable for the Increment.","The entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint.","Maximizing product value is the Product Owner's accountability."],[1,"The Scrum Master is a project manager.","The Scrum Master is accountable for establishing Scrum and for the team's effectiveness; a true leader who serves.","Effectiveness ≠ efficiency."],[2,"Product Backlog refinement is a Scrum event.","Refinement is an ongoing activity, not an event.","There are five events: the Sprint plus four inside it."],[2,"The Daily Scrum is shorter for shorter Sprints.","The Daily Scrum is always 15 minutes.","Only Planning (8 h), Review (4 h) and Retrospective (3 h) are 'usually shorter'."],[2,"The three Daily Scrum questions are mandatory.","Developers choose whatever structure and techniques they want.","The purpose is fixed: inspect progress toward the Sprint Goal."],[2,"A Sprint can be extended to finish the work.","Sprints have a fixed length of one month or less.","Scope is renegotiated with the Product Owner; the Sprint Goal stays."],[2,"The Scrum Master can cancel a Sprint.","Only the Product Owner can cancel, if the Sprint Goal becomes obsolete.","Falling behind is never a reason to cancel."],[2,"The Retrospective comes before the Review.","Review first; the Retrospective concludes the Sprint.","Sprint Planning opens the next Sprint immediately after."],[2,"The Sprint Review is a demo where the PO accepts work.","It is a working session and never a gate to releasing value.","Stakeholders collaborate on what to do next."],[2,"The Sprint Goal can change during the Sprint.","The Sprint Goal is fixed; scope may be clarified and renegotiated.","If the goal is obsolete, the PO may cancel the Sprint."],[3,"Self-managing means only choosing how to do the work.","Self-managing teams decide who does what, when, and how.","2017 said 'self-organizing'; 2020 says 'self-managing'."],[3,"The Scrum Master resolves conflicts between Developers.","The team handles conflict first; the Scrum Master coaches and facilitates.","Healthy conflict is normal; avoiding it at all costs is wrong."],[3,"Managers decide who works on which item.","Developers select items with the PO and organize their own work.","The Scrum Master removes organizational barriers to self-management."],[4,"Velocity is part of Scrum.","Velocity is not in the Scrum Guide; it is a complementary practice.","Never compare velocity between teams."],[4,"Burn-down charts are Scrum artifacts.","They are useful practices that do not replace empiricism.","Scrum has exactly three artifacts."],[4,"An Increment is released only at the end of the Sprint.","An Increment may be delivered any time it meets the Definition of Done.","Multiple releases per Sprint are allowed."],[4,"A forecast is a commitment.","A forecast is based on what has happened and is revisited as work emerges.","Only the past can be used for forward-looking decisions."],[5,"Undone work can be shown at the Review if labeled.","Undone work cannot be released or even presented at the Sprint Review.","It returns to the Product Backlog."],[5,"Each team on a product has its own Definition of Done.","Teams on the same product mutually define and comply with the same DoD.","An organizational DoD is a minimum; teams may make it stricter."],[5,"The DoD can be relaxed to meet the Sprint Goal.","Quality does not decrease during the Sprint.","Drop scope, never quality."],[5,"DoD and acceptance criteria are the same.","The DoD applies to all items; acceptance criteria to one item.","Acceptance criteria are a complementary practice."],[6,"Stakeholders should attend the Daily Scrum.","The Daily Scrum is for the Developers.","Stakeholders meet the team at the Sprint Review."],[6,"Stakeholders can add work directly for the Developers.","Changes to the Product Backlog go through the Product Owner.","Convince the PO; the PO orders the backlog."],[7,"Coaching means always asking questions.","The Scrum Master chooses a stance: teach, coach, mentor, facilitate.","A new team needs teaching first."],[7,"The Scrum Master removes every impediment personally.","The Scrum Master causes the removal of impediments.","The team solves what is within its reach."],[8,"Detailed upfront plans reduce risk in complex work.","Scrum reduces risk through short cycles of inspection and adaptation.","Empiricism + lean thinking."],[8,"Adaptation waits until the Retrospective.","Adjust as soon as possible when a deviation exceeds acceptable limits.","Every event is a formal chance to inspect and adapt; adaptation can happen anytime."],[8,"Transparency is a Scrum value.","Transparency is a pillar. The values are Commitment, Focus, Openness, Respect, Courage.","3 pillars, 5 values."],[9,"The PO can change the Sprint Backlog.","The Sprint Backlog is by and for the Developers.","The PO renegotiates scope with the Developers."],[9,"There is only one Increment per Sprint.","Multiple Increments may be created within a Sprint.","The sum of the Increments is presented at the Review."],[9,"The commitment of the Sprint Backlog is the forecast.","The commitment of the Sprint Backlog is the Sprint Goal.","PB → Product Goal · SB → Sprint Goal · Increment → DoD."],[10,"The Scrum Master must facilitate every event.","The Scrum Master ensures events take place and are productive.","Anyone can facilitate; the Developers own the Daily Scrum."],[11,"Commitment means delivering every selected item.","Commitment is to achieving goals and supporting each other.","Commit to the goal, not to a list."],[12,"Items must be user stories.","The Scrum Guide prescribes no format for items.","Attributes: description, order, size."],[12,"The Product Owner sizes the items.","The Developers who will do the work are responsible for sizing.","The PO can influence by explaining and helping select trade-offs."],[13,"Value is measured by features delivered.","Value is measured by outcomes; EBM uses four Key Value Areas.","Current Value · Unrealized Value · Ability to Innovate · Time to Market."]];
+const AXES = {1:"Scrum Team",2:"Events",3:"Self-Managing Teams",4:"Forecasting & Release Planning",5:"Done (Definition of Done)",6:"Stakeholders & Customers",7:"Coaching",8:"Empiricism",9:"Artifacts",10:"Facilitation",11:"Scrum Values",12:"Product Backlog Management",13:"Product Value"};
+const ADVICE = {
+ 1:"Re-read the accountabilities: Product Owner = value and Product Backlog; Scrum Master = effectiveness and establishing Scrum; Developers = plan, quality, daily adaptation. One Product Owner, no sub-teams, typically 10 or fewer people.",
+ 2:"Recite 8 · 4 · 3 · 15 and the purpose of each event. Refinement is not an event. Only the Product Owner cancels, and only when the Sprint Goal is obsolete.",
+ 3:"Who, what, when, how: the team decides. The Scrum Master coaches and facilitates; it never assigns work or arbitrates first.",
+ 4:"A forecast is not a promise. Burn-downs and burn-ups help but do not replace empiricism. An Increment can be released any time it is Done.",
+ 5:"Not Done, not presented. One shared Definition of Done per product; an organizational standard is the minimum. Never lower quality to meet the Sprint Goal.",
+ 6:"Stakeholder requests go through the Product Owner. The Sprint Review is a working session with key stakeholders, not a gate.",
+ 7:"Pick the right stance: teach a new team first, coach with open questions, cause the removal of impediments the team cannot solve alone.",
+ 8:"Empiricism + lean thinking. Transparency → inspection → adaptation; adapt as soon as possible, not at the next Retrospective.",
+ 9:"Product Backlog → Product Goal · Sprint Backlog → Sprint Goal · Increment → Definition of Done. The Sprint Backlog is by and for the Developers.",
+ 10:"Ensuring an event takes place is not the same as running it. Stay neutral on content, firm on purpose and timebox.",
+ 11:"Commitment, Focus, Openness, Respect, Courage. Transparency is a pillar, not a value. Values build trust.",
+ 12:"Ordered, emergent backlog; Developers size; an item that can be Done within one Sprint is ready for selection. No mandatory format.",
+ 13:"Outcome over output. EBM: Current Value, Unrealized Value, Ability to Innovate, Time to Market."
+};
+const PASS = 85, SEC_PER_Q = 45, L = "ABCDEFG";
+const P = "psm1-final-" + CFG.key + "-";
+const store = {
+ get(k){ try { return JSON.parse(localStorage.getItem(P + k)); } catch(e){ return null; } },
+ set(k,v){ try { localStorage.setItem(P + k, JSON.stringify(v)); } catch(e){} },
+ del(k){ try { localStorage.removeItem(P + k); } catch(e){} }
+};
+const app = document.getElementById("app");
+let attempt = null, timerId = null, filter = "all", trapAxis = 0, trapQuery = "";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+const color = p => p >= PASS ? "var(--ok)" : p >= 70 ? "var(--warn)" : "var(--bad)";
+const level = p => p >= PASS ? ["Strong","ok"] : p >= 70 ? ["Fragile","warn"] : ["Work on it","bad"];
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const hint = q => q[1] === "tf" ? "" : q[1] === "m" ? "(choose the " + ["","","two","three","four"][q[4].length] + " best answers)" : "(choose the best answer)";
+
+/* ---------- routing ---------- */
+function route(){
+ const h = (location.hash || "#exam").slice(1);
+ const tab = ["exam","traps","cheatsheet"].includes(h) ? h : "exam";
+ document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.tab === tab ? "page" : "false"));
+ clearInterval(timerId); timerId = null;
+ if (tab === "traps") renderTraps();
+ else if (tab === "cheatsheet") renderCheat();
+ else { attempt = attempt || store.get("attempt"); if (attempt) renderQuestion(); else renderSetup(); }
+ window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- stratified sample by axis ---------- */
+function pick(n){
+ const byAx = {}; QS.forEach((q, i) => (byAx[q[0]] = byAx[q[0]] || []).push(i));
+ if (n >= QS.length) return shuffle(QS.map((_, i) => i));
+ const axes = Object.keys(byAx);
+ const raw = axes.map(a => ({ a, exact: byAx[a].length * n / QS.length }));
+ raw.forEach(r => r.take = Math.floor(r.exact));
+ let left = n - raw.reduce((s, r) => s + r.take, 0);
+ raw.slice().sort((x, y) => (y.exact - y.take) - (x.exact - x.take)).forEach(r => { if (left > 0) { r.take++; left--; } });
+ let out = [];
+ raw.forEach(r => out = out.concat(shuffle(byAx[r.a]).slice(0, Math.max(1, r.take))));
+ return shuffle(out).slice(0, n);
+}
+
+/* ---------- setup ---------- */
+function renderSetup(){
+ const hist = store.get("history") || [];
+ const last = store.get("result");
+ const rows = hist.slice(-6).reverse().map(h => '<tr><td>' + new Date(h.date).toLocaleDateString("en-GB") + '</td><td>' + h.n + '</td><td>' + (h.mode === "learn" ? "Learn" : "Exam") + '</td><td><span class="chip ' + (h.pct >= PASS ? "ok" : h.pct >= 70 ? "warn" : "bad") + '">' + h.pct + ' %</span></td><td>' + fmt(h.time) + '</td></tr>').join("");
+ app.innerHTML =
+  '<div class="setup"><div class="card"><div class="eyebrow">' + esc(CFG.sub) + '</div><h1>' + esc(CFG.title) + '</h1>' +
+  '<p style="margin:0;max-width:62ch">' + esc(CFG.intro) + '</p>' +
+  '<fieldset><legend class="eyebrow">Number of questions</legend><div class="choices">' +
+  [[30,"Quick check"],[50,"Half exam"],[80,"Full exam"]].map(([n, t], i) => '<label class="choice"><input type="radio" name="len" id="len-' + n + '" value="' + n + '"' + (n === 80 ? " checked" : "") + '><span><b>' + n + ' questions</b><span>' + t + ' · ' + fmt(n * SEC_PER_Q) + '</span></span></label>').join("") + '</div></fieldset>' +
+  '<fieldset><legend class="eyebrow">Mode</legend><div class="choices two">' +
+  '<label class="choice"><input type="radio" name="mode" id="mode-learn" value="learn"><span><b>Learn</b><span>Instant feedback after each question: why each option is right or wrong, field experience, example, nuance, trap and tip.</span></span></label>' +
+  '<label class="choice"><input type="radio" name="mode" id="mode-exam" value="exam" checked><span><b>Exam</b><span>Real conditions: no feedback until the end, bookmarks, auto-submit when time runs out.</span></span></label></div></fieldset>' +
+  '<ul class="rules"><li>Single answer, multiple answers ("choose the two best answers") and True/False questions, as in the real assessment.</li><li>Each question has only one correct answer set. Several options may look plausible: pick what the Scrum Guide 2020 supports.</li><li>A multiple-answer question scores only if every correct option, and nothing else, is selected.</li><li>Keyboard: A to F to select, Enter to check or move on.</li></ul>' +
+  '<div class="actions"><button class="btn" id="go" type="button">Start the timer</button></div></div>' +
+  '<div class="grid"><div class="facts"><div class="fact"><b>80</b><span>questions in the real exam</span></div><div class="fact"><b>60 min</b><span>real time limit</span></div><div class="fact"><b>85 %</b><span>passing score</span></div><div class="fact"><b>45 s</b><span>per question</span></div></div>' +
+  (last ? '<div class="card"><div class="eyebrow">Last result</div><h3 style="margin:6px 0">' + last.correct + ' / ' + last.n + ' · ' + last.pct + ' %</h3><p class="muted" style="margin:0 0 10px">' + (last.mode === "learn" ? "Learn" : "Exam") + ' mode · ' + new Date(last.date).toLocaleString("en-GB") + '</p><button class="btn ghost" id="seeLast" type="button">Review last attempt</button></div>' : "") +
+  (rows ? '<div class="card"><div class="eyebrow">Recent attempts</div><div class="tablebox"><table class="t"><thead><tr><th>Date</th><th>Qs</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' : "") +
+  '<div class="card"><div class="eyebrow">Question mix in this exam</div><p class="muted" style="margin:6px 0 0;font-size:14px">80 original questions across the 13 PSM I axes, weighted like the real assessment. A 30- or 50-question run keeps the same proportions.</p></div></div></div>';
+ document.getElementById("go").onclick = () => {
+  const n = +document.querySelector('input[name="len"]:checked').value;
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  const order = pick(n);
+  attempt = { n, mode, order, perm: order.map(qi => QS[qi][1] === "tf" ? [0, 1] : shuffle(QS[qi][3].map((_, j) => j))), ans: order.map(() => []), locked: order.map(() => false), flag: order.map(() => false), cur: 0, start: Date.now(), elapsed: 0 };
+  store.set("attempt", attempt); renderQuestion();
+ };
+ const sl = document.getElementById("seeLast"); if (sl) sl.onclick = () => renderResults(last);
+}
+
+/* ---------- question ---------- */
+const elapsed = () => attempt.elapsed + (Date.now() - attempt.start) / 1000;
+const duration = () => attempt.n * SEC_PER_Q;
+function renderQuestion(){
+ const at = attempt, i = at.cur, q = QS[at.order[i]], perm = at.perm[i];
+ const learn = at.mode === "learn", locked = at.locked[i], chosen = at.ans[i], multi = q[1] === "m";
+ const answered = at.ans.filter(a => a.length).length;
+ const rem = duration() - elapsed();
+ const opts = perm.map((oi, k) => {
+  let cls = "opt " + (multi ? "check" : "radio");
+  if (learn && locked) { if (q[4].includes(oi)) cls += " correct"; else if (chosen.includes(oi)) cls += " wrong"; }
+  return '<button type="button" role="' + (multi ? "checkbox" : "radio") + '" class="' + cls + '" data-oi="' + oi + '" aria-checked="' + chosen.includes(oi) + '"' + (learn && locked ? " disabled" : "") + '><span class="box" aria-hidden="true"></span><span class="l">' + (q[1] === "tf" ? "" : L[k] + ")") + '</span><span>' + esc(q[1] === "tf" ? q[3][oi].toUpperCase() : q[3][oi]) + '</span></button>';
+ }).join("");
+ const pal = at.order.map((qi, k) => {
+  const c = [];
+  if (at.ans[k].length) c.push(learn && at.locked[k] ? (sameSet(at.ans[k], QS[qi][4]) ? "ok" : "ko") : "ans");
+  if (at.flag[k]) c.push("fl"); if (k === i) c.push("cur");
+  return '<button type="button" class="' + c.join(" ") + '" data-go="' + k + '" aria-label="Question ' + (k + 1) + '">' + (k + 1) + '</button>';
+ }).join("");
+ const last = i === at.n - 1;
+ const primary = learn && !locked
+  ? '<button class="btn" id="check" type="button"' + (!chosen.length ? " disabled" : "") + '>Check answer</button>'
+  : (last ? '<button class="btn amber" id="finish" type="button">Submit exam</button>' : '<button class="btn" id="next" type="button">Next question</button>');
+ const qtext = q[1] === "tf" ? '<strong>True or False:</strong> ' + esc(q[2].replace(/^True or False:\s*/i, "")) : esc(q[2]);
+ app.innerHTML =
+  (rem <= 0 && learn ? '<div class="banner">Time is up. In Learn mode you can keep going; in the real exam your answers would now be submitted.</div>' : "") +
+  '<div class="qbar"><span class="eyebrow">' + esc(CFG.title) + ' · ' + (learn ? "Learn" : "Exam") + ' mode</span><div class="progress" aria-hidden="true"><i style="width:' + (answered / at.n * 100) + '%"></i></div><span class="muted" style="font-size:14px">' + answered + '/' + at.n + ' answered</span><span class="timer' + (rem < 300 ? " low" : "") + '" id="timer" aria-label="Time remaining">' + fmt(rem) + '</span></div>' +
+  '<div class="testlayout"><div style="min-width:0"><div class="qcard"><div class="qhead"><h2>Question ' + (i + 1) + ' of ' + at.n + '</h2>' + (learn ? '<span class="chip warn">Axis ' + q[0] + ' · ' + AXES[q[0]] + '</span>' : "") + '</div><div class="qbody">' +
+  '<p class="qtext">' + qtext + '</p>' + (hint(q) ? '<p class="qhint">' + hint(q) + '</p>' : '<p class="qhint"></p>') +
+  '<div class="opts" role="' + (multi ? "group" : "radiogroup") + '" aria-label="Answers">' + opts + '</div>' +
+  (!(learn && locked) ? '<button class="clear" id="clear" type="button">Clear selection</button>' : "") +
+  (learn && locked ? feedback(q, perm, chosen) : "") +
+  '<div class="actions"><button class="flag" id="flag" type="button" aria-pressed="' + at.flag[i] + '">' + (at.flag[i] ? "Bookmarked" : "Bookmark") + '</button><button class="btn ghost" id="prev" type="button"' + (i === 0 ? " disabled" : "") + '>Previous</button><span class="spacer"></span>' + primary + '</div></div></div>' +
+  '<p class="kbd">A–F select · Enter ' + (learn && !locked ? "checks the answer" : "goes to the next question") + '</p></div>' +
+  '<aside class="pal card"><div class="eyebrow">See all questions</div><div class="grid10">' + pal + '</div><div class="legend">' +
+  (learn ? '<span style="--c:var(--ok-soft)">Correct</span><span style="--c:var(--bad-soft)">Incorrect</span>' : '<span style="--c:var(--teal-soft)">Answered</span>') + '<span style="--c:var(--amber)">Bookmarked</span></div>' +
+  '<div class="actions"><button class="btn amber" id="finish2" type="button" style="width:100%">Submit exam</button><button class="btn ghost" id="quit" type="button" style="width:100%">Abandon attempt</button></div></aside></div>';
+
+ app.querySelectorAll(".opt").forEach(b => b.onclick = () => choose(+b.dataset.oi));
+ app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { at.cur = +b.dataset.go; save(); renderQuestion(); });
+ const cl = document.getElementById("clear"); if (cl) cl.onclick = () => { at.ans[i] = []; save(); renderQuestion(); };
+ document.getElementById("flag").onclick = () => { at.flag[i] = !at.flag[i]; save(); renderQuestion(); };
+ document.getElementById("prev").onclick = () => { if (at.cur > 0) { at.cur--; save(); renderQuestion(); } };
+ const c = document.getElementById("check"); if (c) c.onclick = () => { if (!at.ans[i].length) return; at.locked[i] = true; save(); renderQuestion(); app.querySelector(".fb")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); };
+ const n = document.getElementById("next"); if (n) n.onclick = () => { at.cur++; save(); renderQuestion(); };
+ const f = document.getElementById("finish"); if (f) f.onclick = askFinish;
+ document.getElementById("finish2").onclick = askFinish;
+ document.getElementById("quit").onclick = askQuit;
+ const target = app.querySelector('.opt[aria-checked="true"]:not([disabled])') || app.querySelector(".opt:not([disabled])") || document.getElementById("next") || document.getElementById("finish");
+ target?.focus({ preventScroll: true });
+ startTimer();
+}
+function save(){ store.set("attempt", attempt); }
+function choose(oi){
+ const at = attempt, i = at.cur, q = QS[at.order[i]];
+ if (at.mode === "learn" && at.locked[i]) return;
+ if (q[1] === "m") { const s = at.ans[i]; at.ans[i] = s.includes(oi) ? s.filter(x => x !== oi) : s.concat(oi); }
+ else at.ans[i] = [oi];
+ save(); renderQuestion();
+}
+function feedback(q, perm, chosen){
+ const ok = sameSet(chosen, q[4]);
+ const letters = q[4].map(c => q[1] === "tf" ? q[3][c].toUpperCase() : L[perm.indexOf(c)]).sort().join(", ");
+ const items = perm.map((oi, k) => '<li class="' + (q[4].includes(oi) ? "good" : chosen.includes(oi) ? "mine" : "") + '"><span class="k">' + (q[1] === "tf" ? q[3][oi][0] : L[k]) + '</span><div><div class="o">' + esc(q[3][oi]) + (q[4].includes(oi) ? ' <span class="chip ok">Correct</span>' : "") + (chosen.includes(oi) && !q[4].includes(oi) ? ' <span class="chip bad">Your choice</span>' : "") + '</div><p>' + esc(q[5][oi]) + '</p></div></li>').join("");
+ return '<div class="fb"><div class="head ' + (ok ? "ok" : "bad") + '">' + (ok ? "Correct." : chosen.length ? "Not quite. Correct answer: " + letters + "." : "Not answered. Correct answer: " + letters + ".") + '</div><div class="why"><ol>' + items + '</ol>' +
+  '<div class="notes"><div class="note rex"><b>From the field</b><p>' + esc(q[6]) + '</p></div><div class="note ex"><b>Example</b><p>' + esc(q[7]) + '</p></div><div class="note nu"><b>Nuance</b><p>' + esc(q[8]) + '</p></div><div class="note tr"><b>Exam trap</b><p>' + esc(q[9]) + '</p></div><div class="note tip"><b>Remember</b><p>' + esc(q[10]) + '</p></div></div></div></div>';
+}
+function startTimer(){
+ clearInterval(timerId);
+ timerId = setInterval(() => {
+  if (!attempt) return clearInterval(timerId);
+  const rem = duration() - elapsed();
+  const el = document.getElementById("timer");
+  if (el) { el.textContent = fmt(rem); el.classList.toggle("low", rem < 300); }
+  if (rem <= 0) {
+   clearInterval(timerId);
+   if (attempt.mode === "exam") finish(true);
+   else if (!document.querySelector(".banner")) renderQuestion();
+  }
+ }, 1000);
+}
+function dialog(title, text, yes, onYes){
+ const d = document.getElementById("confirm");
+ document.getElementById("cfTitle").textContent = title;
+ document.getElementById("cfText").textContent = text;
+ const y = document.getElementById("cfYes"); y.textContent = yes;
+ y.onclick = () => { d.close(); onYes(); };
+ document.getElementById("cfNo").onclick = () => d.close();
+ d.showModal();
+}
+function askFinish(){
+ const left = attempt.ans.filter(a => !a.length).length, fl = attempt.flag.filter(Boolean).length;
+ dialog("Submit the exam?", (left ? left + " unanswered question(s) will count as incorrect. " : "All questions are answered. ") + (fl ? fl + " question(s) bookmarked for review." : ""), "Submit and see results", () => finish(false));
+}
+function askQuit(){
+ dialog("Abandon this attempt?", "Your answers for this attempt will be deleted. Your previous results stay saved.", "Abandon", () => { clearInterval(timerId); attempt = null; store.del("attempt"); renderSetup(); });
+}
+function finish(auto){
+ clearInterval(timerId);
+ const at = attempt;
+ const byAxis = {}; Object.keys(AXES).forEach(a => byAxis[a] = { ok: 0, n: 0 });
+ let correct = 0;
+ const items = at.order.map((qi, k) => { const q = QS[qi]; const ok = sameSet(at.ans[k], q[4]); byAxis[q[0]].n++; if (ok) { byAxis[q[0]].ok++; correct++; } return { qi, perm: at.perm[k], ans: at.ans[k], flag: at.flag[k] }; });
+ const res = { n: at.n, correct, pct: Math.round(correct / at.n * 100), byAxis, time: Math.min(duration(), Math.round(elapsed())), mode: at.mode, date: new Date().toISOString(), auto, items };
+ store.set("result", res);
+ const hist = store.get("history") || []; hist.push({ n: res.n, pct: res.pct, mode: res.mode, date: res.date, time: res.time }); store.set("history", hist.slice(-20));
+ attempt = null; store.del("attempt");
+ renderResults(res); window.scrollTo(0, 0);
+}
+
+/* ---------- results ---------- */
+function ring(p){
+ const r = 54, c = 2 * Math.PI * r, off = c * (1 - p / 100), a = 2 * Math.PI * PASS / 100;
+ return '<svg class="ring" viewBox="0 0 132 132" role="img" aria-label="Score ' + p + ' percent"><circle cx="66" cy="66" r="' + r + '" fill="none" stroke="var(--teal-soft)" stroke-width="12"/><circle cx="66" cy="66" r="' + r + '" fill="none" stroke="' + color(p) + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '" transform="rotate(-90 66 66)"/><circle cx="' + (66 + r * Math.sin(a)) + '" cy="' + (66 - r * Math.cos(a)) + '" r="4" fill="var(--ink)"/><text x="66" y="70" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="30" font-weight="700" fill="var(--ink)">' + p + '%</text><text x="66" y="90" text-anchor="middle" font-size="11" fill="var(--muted)">pass 85 %</text></svg>';
+}
+function recos(res){
+ let g;
+ if (res.pct >= 90) g = ["Exam ready", "You are above 90 %. Confirm with one more full 80-question run in Exam mode, then book your assessment.", "var(--ok)"];
+ else if (res.pct >= PASS) g = ["Pass level, keep a margin", "You are above 85 %. Aim for a steady 90 % on full runs before booking: the margin matters on the day.", "var(--ok)"];
+ else if (res.pct >= 70) g = ["Close", "A few points are missing. Work on the axes below in Learn mode, then take a full run in Exam mode.", "var(--warn)"];
+ else g = ["Build the foundations", "Re-read the Scrum Guide 2020 end to end, study the Top 40 traps, then retry in Learn mode before any timed run.", "var(--bad)"];
+ const axes = Object.keys(AXES).filter(a => res.byAxis[a].n).map(a => ({ a, p: Math.round(res.byAxis[a].ok / res.byAxis[a].n * 100) })).sort((x, y) => x.p - y.p);
+ const weak = axes.filter(x => x.p < PASS).slice(0, 4);
+ let h = '<div class="recos"><div class="reco" style="--c:' + g[2] + '"><b>' + g[0] + '</b>' + g[1] + '</div>';
+ if (!weak.length) h += '<div class="reco" style="--c:var(--ok)"><b>No axis below 85 %</b>Keep the rhythm: the cheat sheet every morning and one full run per week.</div>';
+ weak.forEach(w => h += '<div class="reco" style="--c:' + color(w.p) + '"><b>Axis ' + w.a + ' · ' + AXES[w.a] + ' — ' + w.p + ' %</b>' + ADVICE[w.a] + ' <span class="muted">See the matching cards in Top 40 traps.</span></div>');
+ if (res.pct < PASS && CFG.key === "1") h += '<div class="reco"><b>Next step</b>Final Exam 2 contains 80 different questions: use it to confirm your progress.</div>';
+ return h + '</div>';
+}
+function renderResults(res){
+ const pass = res.pct >= PASS;
+ const axRows = Object.keys(AXES).filter(a => res.byAxis[a].n).map(a => { const x = res.byAxis[a], p = Math.round(x.ok / x.n * 100), lv = level(p);
+  return '<tr><td>' + a + '. ' + AXES[a] + '</td><td>' + x.ok + '/' + x.n + '</td><td style="width:28%"><div class="bar"><i style="width:' + p + '%;background:' + color(p) + '"></i></div></td><td><span class="chip ' + lv[1] + '">' + lv[0] + '</span></td></tr>'; }).join("");
+ const wrong = res.items.filter(it => !sameSet(it.ans, QS[it.qi][4])).length, flagged = res.items.filter(it => it.flag).length;
+ app.innerHTML =
+  '<div class="card"><div class="score">' + ring(res.pct) + '<div style="min-width:0"><div class="eyebrow">' + esc(CFG.title) + ' · ' + res.n + ' questions · ' + (res.mode === "learn" ? "Learn" : "Exam") + ' mode</div><h2>' + res.correct + ' correct out of ' + res.n + '</h2>' +
+  '<p style="margin:6px 0"><span class="chip ' + (pass ? "ok" : "bad") + '">' + (pass ? "Passing score reached" : "Below the 85 % passing score") + '</span> <span class="muted">Time used: ' + fmt(res.time) + ' of ' + fmt(res.n * SEC_PER_Q) + (res.auto ? " (auto-submitted)" : "") + '</span></p>' +
+  '<div class="actions" style="margin-top:8px"><button class="btn" id="again" type="button">New attempt</button><a class="btn ghost" href="#traps">Top 40 traps</a><a class="btn ghost" href="#cheatsheet">Cheat sheet</a></div></div></div></div>' +
+  '<section><div class="grid g2"><div class="card"><h2 class="sec" style="font-size:20px">Score by axis</h2><div class="tablebox"><table class="t"><thead><tr><th>Axis</th><th>Score</th><th>Level</th><th></th></tr></thead><tbody>' + axRows + '</tbody></table></div></div>' +
+  '<div class="card"><h2 class="sec" style="font-size:20px">Recommendations</h2>' + recos(res) + '</div></div></section>' +
+  '<section><h2 class="sec">Detailed review</h2><div class="filters" role="group" aria-label="Filter the review"><button type="button" data-f="all">All (' + res.n + ')</button><button type="button" data-f="wrong">My mistakes (' + wrong + ')</button><button type="button" data-f="flag">Bookmarked (' + flagged + ')</button></div><div class="review" id="review"></div></section>';
+ const draw = () => {
+  app.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
+  const list = res.items.map((it, k) => ({ it, k })).filter(({ it }) => filter === "all" || (filter === "wrong" && !sameSet(it.ans, QS[it.qi][4])) || (filter === "flag" && it.flag));
+  document.getElementById("review").innerHTML = list.length ? list.map(({ it, k }) => {
+   const q = QS[it.qi], ok = sameSet(it.ans, q[4]);
+   return '<div class="qcard"><div class="qhead"><h2>Question ' + (k + 1) + '</h2><span><span class="chip warn">Axis ' + q[0] + '</span> ' + (!it.ans.length ? '<span class="chip bad">Not answered</span>' : ok ? '<span class="chip ok">Correct</span>' : '<span class="chip bad">Incorrect</span>') + (it.flag ? ' <span class="chip warn">Bookmarked</span>' : "") + '</span></div><div class="qbody"><p class="qtext">' + (q[1] === "tf" ? '<strong>True or False:</strong> ' + esc(q[2].replace(/^True or False:\s*/i, "")) : esc(q[2])) + '</p><p class="qhint">' + hint(q) + '</p>' + feedback(q, it.perm, it.ans) + '</div></div>';
+  }).join("") : '<p class="muted">No question in this filter.</p>';
+ };
+ app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; draw(); });
+ draw();
+ document.getElementById("again").onclick = renderSetup;
+}
+
+/* ---------- top 40 traps ---------- */
+function renderTraps(){
+ app.innerHTML = '<div style="margin-bottom:16px"><div class="eyebrow">Know them before the exam</div><h1 style="font-size:32px;margin:6px 0">Top 40 traps and nuances</h1><p class="muted" style="margin:0;max-width:66ch">Each card states a belief that costs points, what the Scrum Guide 2020 actually says, and the nuance to remember. Filter by axis or search a word.</p></div>' +
+  '<div class="toolbar"><label for="tq" class="eyebrow">Search</label><input id="tq" type="search" placeholder="e.g. Sprint Goal, velocity, cancel" value="' + esc(trapQuery) + '"></div>' +
+  '<div class="filters" role="group" aria-label="Filter by axis"><button type="button" data-ax="0">All axes</button>' + Object.keys(AXES).map(a => '<button type="button" data-ax="' + a + '">' + a + '. ' + AXES[a] + '</button>').join("") + '</div><p class="muted" id="tcount" style="font-size:14px"></p><div class="traps" id="tl"></div>';
+ const draw = () => {
+  app.querySelectorAll("[data-ax]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.ax === trapAxis));
+  const qy = trapQuery.toLowerCase();
+  const list = TRAPS.map((t, i) => ({ t, i })).filter(({ t }) => (!trapAxis || t[0] === trapAxis) && (!qy || t.join(" ").toLowerCase().includes(qy)));
+  document.getElementById("tcount").textContent = list.length + " of 40 traps";
+  document.getElementById("tl").innerHTML = list.map(({ t, i }) => '<article class="trap"><span class="n">#' + String(i + 1).padStart(2, "0") + ' · Axis ' + t[0] + ' · ' + AXES[t[0]] + '</span><p class="myth">' + esc(t[1]) + '</p><p class="truth">' + esc(t[2]) + '</p><p class="tipx">' + esc(t[3]) + '</p></article>').join("") || '<p class="muted">No trap matches this search.</p>';
+ };
+ app.querySelectorAll("[data-ax]").forEach(b => b.onclick = () => { trapAxis = +b.dataset.ax; draw(); });
+ document.getElementById("tq").oninput = e => { trapQuery = e.target.value; draw(); };
+ draw();
+}
+
+/* ---------- cheat sheet ---------- */
+function renderCheat(){
+ app.innerHTML = '<div style="margin-bottom:16px"><div class="eyebrow">Scrum Guide 2020 on one screen</div><h1 style="font-size:32px;margin:6px 0">Mini cheat sheet</h1><p class="muted" style="margin:0">Read it the morning of the exam.</p></div>' +
+ '<div class="grid g3 cs">' +
+ '<div class="card"><h3>Scrum in one sentence</h3><p style="margin:0">A lightweight framework that helps people, teams and organizations generate value through adaptive solutions for complex problems.</p><div class="big">Empiricism + lean thinking</div></div>' +
+ '<div class="card"><h3>3 pillars · 5 values</h3><dl class="kv"><dt>Pillars</dt><dd>Transparency → Inspection → Adaptation</dd><dt>Values</dt><dd>Commitment, Focus, Openness, Respect, Courage</dd></dl><div class="big">T → I → A · C · F · O · R · C</div></div>' +
+ '<div class="card"><h3>Scrum Team</h3><ul><li>1 Product Owner, 1 Scrum Master, Developers</li><li>Typically 10 or fewer people</li><li>No sub-teams, no hierarchy</li><li>Cross-functional and self-managing</li><li>Whole team accountable for a valuable, useful Increment every Sprint</li></ul></div>' +
+ '<div class="card"><h3>Accountabilities</h3><dl class="kv"><dt>PO</dt><dd>Maximizes value; Product Goal, items, order, transparency. One person; may delegate, stays accountable.</dd><dt>SM</dt><dd>Establishes Scrum; team effectiveness; serves team, PO, organization.</dd><dt>Devs</dt><dd>Sprint plan, quality via DoD, adapt daily, hold each other accountable, size items.</dd></dl></div>' +
+ '<div class="card"><h3>Events and timeboxes</h3><div class="tablebox"><table class="t"><thead><tr><th>Event</th><th>Max (1-month Sprint)</th></tr></thead><tbody><tr><td>Sprint</td><td>1 month, fixed</td></tr><tr><td>Sprint Planning</td><td>8 h</td></tr><tr><td>Daily Scrum</td><td>15 min, always</td></tr><tr><td>Sprint Review</td><td>4 h</td></tr><tr><td>Sprint Retrospective</td><td>3 h · concludes the Sprint</td></tr></tbody></table></div><div class="big">8 · 4 · 3 · 15</div></div>' +
+ '<div class="card"><h3>Artifacts and commitments</h3><dl class="kv"><dt>Product Backlog</dt><dd>Product Goal</dd><dt>Sprint Backlog</dt><dd>Sprint Goal (Developers own it)</dd><dt>Increment</dt><dd>Definition of Done</dd></dl><div class="big">PB → PG · SB → SG · Inc → DoD</div></div>' +
+ '<div class="card"><h3>Sprint rules</h3><ul><li>No change that endangers the Sprint Goal</li><li>Quality does not decrease</li><li>Scope clarified and renegotiated with the PO</li><li>Only the PO cancels, if the Sprint Goal is obsolete</li><li>Next Sprint starts immediately</li></ul></div>' +
+ '<div class="card"><h3>Done</h3><ul><li>Not Done → not released, not presented, back to the Product Backlog</li><li>Organizational DoD = minimum</li><li>One product → one shared DoD</li><li>Multiple Increments per Sprint; release any time</li></ul></div>' +
+ '<div class="card"><h3>Not in the Scrum Guide</h3><p style="margin:0">Velocity · story points · user stories · Definition of Ready · burn-down charts · Sprint 0 · hardening Sprint · release Sprint · team lead · the three Daily questions.</p></div>' +
+ '<div class="card"><h3>Product value (EBM)</h3><ul><li>Outcome over output</li><li>Current Value · Unrealized Value</li><li>Ability to Innovate · Time to Market</li></ul></div>' +
+ '<div class="card"><h3>Words that decide the answer</h3><dl class="kv"><dt>must / only</dt><dd>True only if the Scrum Guide says so</dd><dt>always / never</dt><dd>Usually false</dd><dt>best / first</dt><dd>Pick the most empirical, most self-managing option</dd><dt>choose two</dt><dd>Exactly two answers</dd></dl></div>' +
+ '<div class="card"><h3>Exam facts and tactics</h3><ul><li>80 questions · 60 minutes · 85 % to pass</li><li>Online, in English, one attempt per password</li><li>45 s per question: bookmark and move on after a minute</li><li>When in doubt, the Scrum Guide 2020 wins over field habits</li></ul></div>' +
+ '</div>';
+}
+
+/* keyboard + timer persistence */
+document.addEventListener("keydown", e => {
+ if (document.getElementById("confirm").open || e.target.closest("input,textarea") || !attempt || (location.hash && location.hash !== "#exam")) return;
+ const k = e.key.toUpperCase();
+ if (k.length === 1 && "ABCDEF".includes(k)) { const b = app.querySelectorAll(".opts .opt")[L.indexOf(k)]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+ else if (e.key === "Enter" && !e.target.closest("button")) { const b = document.getElementById("check") || document.getElementById("next"); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && attempt) { attempt.elapsed = elapsed(); attempt.start = Date.now(); save(); } });
+route();
+</script>
+
+</body>
+</html>
