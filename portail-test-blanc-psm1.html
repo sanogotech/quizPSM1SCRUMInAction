@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test blanc PSM I en français</title>
+<meta name="claude:search" content="Portail de révision en français pour la certification Professional Scrum Master I : 92 questions réparties sur 13 axes avec explications, un examen blanc chronométré de 80 questions en 60 minutes et un tableau Go/No-Go pour décider si l'on est prêt. Il propose aussi une sélection de vidéos YouTube en français et une fiche mémo du Scrum Guide 2020. Ressemble à un simulateur d'examen ou à un quiz d'entraînement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--g2:light-dark(#e6f5c8,#16362f);--lime:#e6f5c8;--co:#ff6f59;--ok:light-dark(#0b7a4b,#5fd39a);--bad:light-dark(#c8382a,#ff8a78);--bg:light-dark(#ffffff,#0e1a17);--card:light-dark(#f5f8f3,#15241f);--ink:light-dark(#10201c,#e8f1ec);--mut:light-dark(#4d5f59,#a7bbb3);--line:light-dark(#d7e2db,#2a3d36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.co{background:var(--co);color:#1a0d0a}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:#fff}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+nav.tabs a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:#d8eadf}
+nav.tabs a.on{background:var(--lime);color:var(--g)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+</style>
+<header class="top"><div class="wrap">
+<nav class="tabs" aria-label="Sections">
+<a href="#accueil">Accueil</a><a href="#axes">Quiz par axe</a><a href="#examen">Examen blanc</a><a href="#go-no-go">Go / No-Go</a><a href="#videos">Vidéos</a><a href="#fiche">Fiche mémo</a>
+</nav></div></header>
+
+<main>
+<!-- ACCUEIL -->
+<style>
+.hero{background:var(--g);color:#fff;padding:28px 0 46px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,5.4vw,52px);margin-bottom:14px}
+.hero p.lead{font-size:18px;color:#d8eadf;max-width:60ch}
+.vid{display:block;text-decoration:none;background:#012f28;border-radius:18px;padding:22px;border:1px solid #1f6b5d}
+.vid .screen{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#0b5a4d,#012a24);display:grid;place-items:center;position:relative;overflow:hidden}
+.vid .play{width:78px;height:78px;border-radius:50%;background:var(--co);display:grid;place-items:center}
+.vid .play::after{content:"";border-left:26px solid #1a0d0a;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+.vid .dur{position:absolute;right:12px;bottom:10px;background:#000c;padding:2px 8px;border-radius:6px;font-size:13px}
+.vid .tt{margin-top:14px;font-weight:700;font-family:"Inter Tight";font-size:19px;color:#fff}
+.vid .mt{font-size:14px;color:#a9cfc2}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{border-top:2px solid #3f8a7b;padding-top:8px}.kpis b{display:block;font:800 30px "Inter Tight";color:var(--lime)}.kpis span{font-size:14px;color:#cfe3da}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn.alt{color:#fff;border-color:#3f8a7b}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:40px 0}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:var(--card);border-radius:14px;padding:18px}.steps b{font:800 26px "Inter Tight";color:var(--co)}
+</style>
+<section id="v-accueil" class="view">
+<div class="hero"><div class="wrap grid">
+<div>
+<h1>Test blanc PSM I en français : quiz et explications</h1>
+<p class="lead">Regardez la vidéo, entraînez-vous axe par axe, passez l'examen blanc chronométré, puis laissez le tableau Go/No-Go vous dire si vous êtes prêt pour le vrai PSM I.</p>
+<div class="kpis"><div><b>92</b><span>questions expliquées</span></div><div><b>13</b><span>axes du programme</span></div><div><b>80 q</b><span>en 60 minutes</span></div><div><b>85 %</b><span>seuil de réussite</span></div></div>
+<div class="cta"><a class="btn co" href="#examen" style="text-decoration:none;display:inline-grid;place-items:center">Lancer l'examen blanc</a><a class="btn alt" href="#axes" style="text-decoration:none;display:inline-grid;place-items:center">S'entraîner par axe</a></div>
+</div>
+<a class="vid" href="https://www.youtube.com/watch?v=9TFU5bM69wU" target="_blank" rel="noopener">
+<div class="screen"><div class="play" aria-hidden="true"></div><span class="dur">29:07</span></div>
+<div class="tt">Test blanc Certification Scrum Master PSM1 ! Formation !</div>
+<div class="mt">La Minute Agile · vidéo de référence de ce portail · s'ouvre sur YouTube</div>
+</a>
+</div></div>
+<div class="wrap"><div class="steps">
+<div><b>1</b><h3>Regarder</h3>Mettez la vidéo en pause à chaque question et répondez avant l'explication.</div>
+<div><b>2</b><h3>S'entraîner</h3>Faites les 13 quiz par axe en mode apprentissage, avec correction immédiate.</div>
+<div><b>3</b><h3>Simuler</h3>Passez l'examen blanc de 80 questions en 60 minutes, comme le jour J.</div>
+<div><b>4</b><h3>Décider</h3>Le tableau Go/No-Go croise vos scores, vos axes faibles et votre préparation.</div>
+</div></div>
+</section>
+
+<!-- AXES -->
+<style>
+.sec{padding:34px 0 60px}
+.axgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:18px 0 30px}
+.axb{text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px;color:var(--ink);min-height:44px}
+.axb.on{border-color:var(--g);background:var(--g2)}
+.axb small{display:block;color:var(--mut);font-size:13px}
+.bar{height:6px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.qc{background:var(--card);border-radius:14px;padding:18px;margin:0 0 14px}
+.qc .meta{font-size:13px;color:var(--mut);margin-bottom:6px}
+.qc p.q{font-weight:600;margin:0 0 12px;font-size:17px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.opt input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--g)}
+.opt.good{border-color:var(--ok)}.opt.wrong{border-color:var(--bad)}
+.exp{margin-top:10px;padding:12px;border-radius:10px;background:var(--g2);font-size:15px}
+.exp b.v-ok{color:var(--ok)}.exp b.v-ko{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<section id="v-axes" class="view" hidden><div class="wrap sec">
+<h2>Quiz par axe</h2>
+<p style="color:var(--mut);max-width:70ch">Choisissez un axe. Chaque question est corrigée dès que vous la validez, avec l'explication tirée du Scrum Guide 2020. Votre premier essai sur chaque question compte pour le score de l'axe.</p>
+<div class="axgrid" id="axgrid"></div>
+<div id="axq"></div>
+</div></section>
+
+<!-- EXAMEN -->
+<style>
+.exbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--g);color:#fff;padding:12px 16px;border-radius:14px;margin-bottom:14px}
+.timer{font:800 28px "Inter Tight";color:var(--lime)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:14px 0}
+.pal button{height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px}
+.pal button.ans{background:var(--g2);border-color:var(--g)}.pal button.cur{outline:3px solid var(--co)}.pal button.flag{box-shadow:inset 0 -4px 0 var(--co)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 64px/1 "Inter Tight"}
+.axrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.axrow .bar{margin:0;height:10px}.axrow .bar i.low{background:var(--bad)}
+.intro{background:var(--card);border-radius:16px;padding:22px;max-width:760px}
+.intro ul{padding-left:20px}
+</style>
+<section id="v-examen" class="view" hidden><div class="wrap sec">
+<h2>Examen blanc : 80 questions, 60 minutes</h2>
+<div id="ex"></div>
+</div></section>
+
+<!-- GO NO GO -->
+<style>
+.verdict{border-radius:18px;padding:26px;color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:16px 0 26px}
+.verdict .lab{font:800 clamp(40px,7vw,64px)/1 "Inter Tight"}
+.verdict.go{background:#0b6b45}.verdict.mid{background:#b8661f}.verdict.no{background:#a3291d}
+@media(max-width:600px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.crit{display:grid;gap:8px;margin-bottom:26px}
+.crit div{display:flex;gap:12px;align-items:flex-start;background:var(--card);padding:12px 14px;border-radius:12px}
+.crit .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.ic.y{background:var(--ok)}.ic.n{background:var(--bad)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--g)}
+.hist td,.hist th{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}.hist{border-collapse:collapse;width:100%}
+</style>
+<section id="v-go-no-go" class="view" hidden><div class="wrap sec">
+<h2>Go / No-Go : êtes-vous prêt à passer l'examen ?</h2>
+<p style="color:var(--mut);max-width:72ch">Le verdict croise vos résultats aux examens blancs, votre score par axe, les vidéos vues et votre auto-évaluation. Il se met à jour tout seul. Vos données restent dans ce navigateur.</p>
+<div id="gng"></div>
+</div></section>
+
+<!-- VIDEOS -->
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:18px}
+.vc{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.vc.main{background:var(--g);color:#fff}.vc.main .tag{background:var(--co);color:#1a0d0a}
+.vc a.t{font-weight:700;font-family:"Inter Tight";font-size:17px;text-decoration:none}
+.vc a.t:hover{text-decoration:underline}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--g2)}
+.vc label{display:flex;gap:8px;align-items:center;margin-top:auto;font-size:14px;cursor:pointer;min-height:44px}
+.vc input{width:20px;height:20px;accent-color:var(--co)}
+</style>
+<section id="v-videos" class="view" hidden><div class="wrap sec">
+<h2>11 vidéos pour réviser</h2>
+<p style="color:var(--mut);max-width:72ch">La vidéo de référence, plus 10 compléments : tests corrigés, Scrum Guide 2020 expliqué et un entraînement en anglais, la langue de l'examen. Cochez celles que vous avez vues, elles comptent dans le Go/No-Go.</p>
+<div class="vgrid" id="vgrid"></div>
+</div></section>
+
+<!-- FICHE -->
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.fc{background:var(--card);border-radius:14px;padding:18px}
+.fc table{width:100%;border-collapse:collapse;font-size:15px}.fc td{padding:7px 4px;border-bottom:1px solid var(--line)}.fc td:last-child{text-align:right;font-weight:700}
+.fc ul{margin:0;padding-left:18px}.fc li{margin:5px 0}
+</style>
+<section id="v-fiche" class="view" hidden><div class="wrap sec">
+<h2>Fiche mémo du Scrum Guide 2020</h2>
+<div class="fgrid">
+<div class="fc"><h3>Timeboxes (Sprint d'un mois)</h3><table>
+<tr><td>Sprint</td><td>1 mois max</td></tr><tr><td>Sprint Planning</td><td>8 h max</td></tr><tr><td>Daily Scrum</td><td>15 min</td></tr><tr><td>Sprint Review</td><td>4 h max</td></tr><tr><td>Sprint Retrospective</td><td>3 h max</td></tr></table>
+<p style="font-size:14px;color:var(--mut)">Plus courts pour des Sprints plus courts, sauf le Daily, toujours 15 min. Ce sont des maximums.</p></div>
+<div class="fc"><h3>Artefacts et engagements</h3><table>
+<tr><td>Product Backlog</td><td>Product Goal</td></tr><tr><td>Sprint Backlog</td><td>Sprint Goal</td></tr><tr><td>Increment</td><td>Definition of Done</td></tr></table></div>
+<div class="fc"><h3>Qui est accountable de quoi</h3><ul>
+<li><b>Product Owner</b> : maximiser la valeur du produit, gérer le Product Backlog. Une personne, pas un comité.</li>
+<li><b>Scrum Master</b> : l'efficacité de la Scrum Team, l'adoption de Scrum.</li>
+<li><b>Developers</b> : le plan du Sprint, la qualité via la DoD, l'adaptation quotidienne.</li>
+<li><b>Toute la Scrum Team</b> : un Increment utile à chaque Sprint.</li></ul></div>
+<div class="fc"><h3>Empirisme et valeurs</h3><ul>
+<li>3 piliers : transparence, inspection, adaptation.</li>
+<li>5 valeurs : engagement, focus, ouverture, respect, courage (commitment, focus, openness, respect, courage).</li>
+<li>4 événements formels d'inspection et d'adaptation dans le Sprint.</li></ul></div>
+<div class="fc"><h3>Pièges fréquents</h3><ul>
+<li>Seul le PO annule un Sprint, et seulement si le Sprint Goal est obsolète.</li>
+<li>Le Daily est l'événement des Developers. Le SM veille à ce qu'il ait lieu.</li>
+<li>Pas de chef de projet, pas de sous-équipes.</li>
+<li>On peut livrer avant la Sprint Review.</li>
+<li>Le refinement est une activité continue, pas un événement.</li></ul></div>
+<div class="fc"><h3>Le jour de l'examen</h3><ul>
+<li>80 questions, 60 minutes, 85 % pour réussir.</li>
+<li>Questions en anglais : choix unique, choix multiples, vrai/faux.</li>
+<li>Environ 45 secondes par question : marquez les questions difficiles et revenez-y.</li>
+<li>Référence unique : le <a href="https://scrumguides.org/download.html" target="_blank" rel="noopener">Scrum Guide 2020</a>.</li></ul></div>
+</div>
+</div></section>
+</main>
+
+<style>footer{background:var(--g);color:#cfe3da;padding:22px 0;font-size:14px;margin-top:20px}</style>
+<footer><div class="wrap">Portail de révision PSM I · questions originales fondées sur le Scrum Guide 2020 · Professional Scrum Master™ est une marque de Scrum.org. Ce portail n'est pas affilié à Scrum.org.</div></footer>
+
+<script>
+{
+const AX=[["Scrum Team",10],["Events",12],["Self-Managing Teams",5],["Forecasting & Release Planning",5],["Done (Definition of Done)",6],["Stakeholders & Customers",4],["Coaching",5],["Empiricism",7],["Artifacts",8],["Facilitation",4],["Scrum Values",5],["Product Backlog Management",5],["Product Value",4]];
+// [axe, question, options, bonnes réponses (index), explication]
+const Q=[
+// 0 Scrum Team
+[0,"Qui compose la Scrum Team ?",["Le Product Owner, le Scrum Master et les Developers","Le Product Owner, le Scrum Master, les Developers et le chef de projet","Le Scrum Master et les Developers","Le Product Owner, le Scrum Master, les Developers et les parties prenantes"],[0],"La Scrum Team se compose d'un Scrum Master, d'un Product Owner et de Developers. Il n'y a ni chef de projet ni parties prenantes dans l'équipe."],
+[0,"Quelle taille le Scrum Guide 2020 indique-t-il pour une Scrum Team ?",["Entre 3 et 9 Developers","Généralement 10 personnes ou moins","Exactement 7 personnes, plus ou moins 2","Aucune indication de taille"],[1],"Le Guide 2020 indique une équipe généralement de 10 personnes ou moins : assez petite pour rester agile, assez grande pour accomplir un travail significatif. La fourchette 3 à 9 venait de la version 2017."],
+[0,"Qui est accountable de la création d'un Increment utile et de valeur à chaque Sprint ?",["Les Developers uniquement","Le Product Owner","Toute la Scrum Team","Le Scrum Master"],[2],"Le Guide 2020 rend toute la Scrum Team accountable de la création d'un Increment utile et de valeur à chaque Sprint (entire Scrum Team is accountable)."],
+[0,"Qui est accountable de l'efficacité (effectiveness) de la Scrum Team ?",["Le Product Owner","Le Scrum Master","Le management","Les Developers"],[1],"Le Scrum Master est accountable de l'efficacité de la Scrum Team, en lui permettant d'améliorer ses pratiques dans le cadre Scrum."],
+[0,"Qui est accountable de maximiser la valeur du produit résultant du travail de la Scrum Team ?",["Le Product Owner","Le sponsor","Le Scrum Master","Toute l'organisation"],[0],"Le Product Owner est accountable de maximiser la valeur du produit issue du travail de la Scrum Team."],
+[0,"Le rôle de Product Owner peut-il être tenu par un comité ?",["Oui, si le comité vote à la majorité","Non, le Product Owner est une seule personne","Oui, pour les grands produits","Oui, si le Scrum Master l'accepte"],[1],"Le Product Owner est une personne, pas un comité. Il peut représenter les besoins de nombreuses parties prenantes dans le Product Backlog."],
+[0,"De quoi les Developers sont-ils accountable ? (choisissez 2)",["Créer un plan pour le Sprint, le Sprint Backlog","Instiller la qualité en respectant la Definition of Done","Ordonner le Product Backlog","Accepter ou refuser le travail des parties prenantes"],[0,1],"Les Developers sont accountable du plan du Sprint, de la qualité via la DoD, de l'adaptation quotidienne de leur plan vers le Sprint Goal et de se tenir mutuellement responsables. Ordonner le Product Backlog revient au PO."],
+[0,"Une Scrum Team peut-elle contenir des sous-équipes ou une hiérarchie ?",["Oui, une sous-équipe de test est recommandée","Oui, avec un lead technique","Non, il n'y a ni sous-équipes ni hiérarchie","Oui, si l'équipe dépasse 10 personnes"],[2],"Au sein d'une Scrum Team, il n'y a ni sous-équipes ni hiérarchies : c'est une unité cohésive de professionnels concentrés sur un objectif, le Product Goal."],
+[0,"Comment le Scrum Master sert-il le Product Owner ? (choisissez 2)",["En l'aidant à trouver des techniques pour définir le Product Goal et gérer le Product Backlog","En facilitant la collaboration avec les parties prenantes, sur demande ou si nécessaire","En rédigeant les éléments du Product Backlog à sa place","En décidant de l'ordre du Product Backlog quand le PO est absent"],[0,1],"Le SM aide le PO avec des techniques pour le Product Goal et le Product Backlog, l'aide à comprendre la planification empirique et facilite la collaboration avec les parties prenantes. Il ne décide pas à sa place."],
+[0,"Plusieurs Scrum Teams travaillent sur le même produit. Que doivent-elles partager ?",["Le même Product Goal, le même Product Backlog et le même Product Owner","Le même Scrum Master et le même Sprint Backlog","Chacune son Product Backlog et son Product Owner","Le même Sprint Backlog uniquement"],[0],"Quand plusieurs Scrum Teams travaillent sur un même produit, elles partagent le même Product Goal, le même Product Backlog et le même Product Owner."],
+[0,"Un testeur spécialisé peut-il être considéré comme un Developer ?",["Non, seuls les programmeurs sont des Developers","Oui, les Developers sont toutes les personnes qui créent l'Increment","Seulement s'il programme aussi","Non, il fait partie des parties prenantes"],[1],"Les Developers sont les personnes engagées à créer chaque Sprint tout aspect d'un Increment utilisable : testeurs, designers, analystes, programmeurs…"],
+// 1 Events
+[1,"Quelle est la durée maximale du Sprint Planning pour un Sprint d'un mois ?",["4 heures","8 heures","2 heures","Une journée et demie"],[1],"Le Sprint Planning est limité à 8 heures pour un Sprint d'un mois. Pour un Sprint plus court, l'événement est généralement plus court."],
+[1,"Quelle est la durée maximale de la Sprint Review pour un Sprint d'un mois ?",["2 heures","3 heures","4 heures","8 heures"],[2],"La Sprint Review est limitée à 4 heures pour un Sprint d'un mois."],
+[1,"Quelle est la durée maximale de la Sprint Retrospective pour un Sprint d'un mois ?",["1 heure","3 heures","4 heures","45 minutes"],[1],"La Sprint Retrospective est limitée à 3 heures pour un Sprint d'un mois."],
+[1,"Combien de temps dure le Daily Scrum pour un Sprint de deux semaines ?",["7 minutes et demie","15 minutes","30 minutes","Autant que nécessaire"],[1],"Le Daily Scrum dure 15 minutes, quelle que soit la longueur du Sprint, pour réduire la complexité."],
+[1,"Tout le travail prévu est terminé trois jours avant la fin du Sprint. Que se passe-t-il ?",["Le Sprint se termine immédiatement","Le Sprint continue jusqu'à la fin de sa timebox ; les Developers peuvent, avec le PO, prendre plus de travail","Le Scrum Master annule le Sprint","Les Developers prennent trois jours de congé"],[1],"Un Sprint a une durée fixe et ne se termine pas plus tôt parce que le travail est fini. Le scope peut être clarifié et renégocié avec le Product Owner au fil de l'apprentissage."],
+[1,"Qui a l'autorité pour annuler un Sprint ?",["Le Scrum Master","Les Developers","Le Product Owner","Le directeur général"],[2],"Seul le Product Owner a l'autorité d'annuler le Sprint."],
+[1,"Dans quel cas un Sprint peut-il être annulé ?",["Quand le Sprint Goal devient obsolète","Quand l'équipe pense ne pas finir tout le travail","Quand un Developer est malade","Quand une partie prenante le demande"],[0],"Un Sprint peut être annulé si le Sprint Goal devient obsolète. Un objectif difficile à atteindre ne suffit pas."],
+[1,"Quel événement contient tous les autres événements Scrum ?",["Le Sprint Planning","La Sprint Review","Le Sprint","Le Daily Scrum"],[2],"Le Sprint est le conteneur de tous les autres événements. Un nouveau Sprint commence immédiatement après la conclusion du précédent."],
+[1,"Lequel de ces sujets n'est PAS traité au Sprint Planning ?",["Pourquoi ce Sprint a de la valeur","Ce qui peut être terminé dans ce Sprint","Comment le travail choisi sera réalisé","Quelle tâche le Scrum Master assigne à chaque Developer"],[3],"Le Sprint Planning traite trois sujets : pourquoi (Sprint Goal), quoi (éléments sélectionnés) et comment (plan). Personne n'assigne de tâches aux Developers."],
+[1,"Quelle description correspond le mieux à la Sprint Review ?",["Une démonstration formelle pour faire valider le travail","Une session de travail où la Scrum Team et les parties prenantes inspectent le résultat et décident des adaptations futures","Une réunion pour évaluer la performance des Developers","Un point de contrôle où le management accepte l'Increment"],[1],"La Sprint Review est une session de travail : la Scrum Team présente le résultat aux parties prenantes clés, on discute du progrès vers le Product Goal et le Product Backlog peut être ajusté. Elle ne se limite pas à une présentation."],
+[1,"Quel événement conclut le Sprint ?",["La Sprint Review","La Sprint Retrospective","Le Daily Scrum du dernier jour","La livraison de l'Increment"],[1],"La Sprint Retrospective conclut le Sprint."],
+[1,"Quelle est la durée maximale d'un Sprint ?",["Deux semaines","Un mois","Six semaines","Elle dépend de la taille du Product Backlog"],[1],"Les Sprints durent un mois ou moins. Des Sprints plus longs augmentent la complexité et le risque."],
+// 2 Self-managing
+[2,"Que signifie qu'une Scrum Team est self-managing ?",["Elle n'a pas besoin de Product Owner","Elle décide en interne qui fait quoi, quand et comment","Elle fixe elle-même son Product Goal sans le PO","Elle n'a aucune contrainte de l'organisation"],[1],"Une Scrum Team autogérée décide en interne qui fait quoi, quand et comment."],
+[2,"Un Developer ralentit régulièrement l'équipe. Quelle est la meilleure réponse ?",["Le Scrum Master le signale à son manager","L'équipe aborde le sujet entre ses membres, par exemple en Retrospective, avec le soutien du Scrum Master","Le Product Owner le retire de l'équipe","On nomme un responsable chargé de surveiller son travail"],[1],"Les Developers se tiennent mutuellement responsables en professionnels. Le SM coache l'équipe pour qu'elle traite le sujet elle-même."],
+[2,"Qui répartit le travail du Sprint Backlog entre les Developers ?",["Le Scrum Master","Le Product Owner","Les Developers eux-mêmes","Le manager technique"],[2],"Personne ne dit aux Developers comment transformer les éléments en Increments : ils organisent eux-mêmes leur travail."],
+[2,"Que signifie qu'une Scrum Team est cross-functional ?",["Chaque membre maîtrise toutes les compétences","L'équipe réunit toutes les compétences nécessaires pour créer de la valeur à chaque Sprint","L'équipe change de composition à chaque Sprint","Les membres travaillent dans plusieurs équipes"],[1],"Une équipe cross-functional possède collectivement toutes les compétences nécessaires pour créer de la valeur à chaque Sprint. Chaque membre n'a pas toutes les compétences."],
+[2,"Un manager demande au Scrum Master un classement individuel de la productivité des Developers. Que fait le Scrum Master ?",["Il fournit le classement chaque semaine","Il explique comment les artefacts rendent le progrès transparent et coache le manager sur l'autogestion","Il demande aux Developers de remplir des feuilles de temps","Il refuse de parler au manager"],[1],"Le SM aide l'organisation à comprendre Scrum. La transparence passe par les artefacts et les événements, pas par un suivi individuel qui nuit à l'autogestion."],
+[2,"Les Developers ne s'accordent pas sur une approche technique. Qui tranche ?",["Le Scrum Master","Le Product Owner","Les Developers, le Scrum Master pouvant faciliter la discussion","L'architecte de l'entreprise"],[2],"Le « comment » appartient aux Developers. Le Scrum Master peut faciliter, mais ne décide pas à leur place."],
+// 3 Forecasting
+[3,"Les burn-down, burn-up ou cumulative flow sont-ils obligatoires en Scrum ?",["Oui, le burn-down est obligatoire","Non, ce sont des pratiques utiles qui ne remplacent pas l'empirisme","Oui, pour la Sprint Review","Seulement pour les équipes de plus de 7 personnes"],[1],"Le Guide cite ces pratiques de prévision comme utiles, mais précise qu'elles ne remplacent pas l'importance de l'empirisme."],
+[3,"Peut-on livrer un Increment aux utilisateurs avant la fin du Sprint ?",["Non, uniquement après la Sprint Review","Oui, la Sprint Review ne doit pas être une porte pour libérer de la valeur","Seulement avec l'accord du Scrum Master","Seulement au dernier Sprint de la release"],[1],"Un Increment peut être livré aux parties prenantes avant la fin du Sprint. La Sprint Review ne doit jamais être considérée comme une porte pour libérer de la valeur."],
+[3,"Du point de vue de la valeur, qui est le mieux placé pour décider de mettre un Increment à disposition des utilisateurs ?",["Le Scrum Master","Le Product Owner","Le responsable de la production","Les parties prenantes par vote"],[1],"Le Product Owner est accountable de la valeur du produit : c'est lui qui juge quand une livraison maximise cette valeur."],
+[3,"À quel événement le progrès vers le Product Goal est-il discuté avec les parties prenantes ?",["Le Daily Scrum","La Sprint Retrospective","La Sprint Review","Le Sprint Planning"],[2],"À la Sprint Review, la Scrum Team présente le résultat de son travail aux parties prenantes et le progrès vers le Product Goal est discuté."],
+[3,"La vélocité est-elle un artefact ou un élément obligatoire de Scrum ?",["Oui, c'est un artefact","Non, c'est une pratique complémentaire éventuelle","Oui, c'est l'engagement du Sprint Backlog","Oui, le Scrum Master doit la suivre"],[1],"Le Scrum Guide ne mentionne pas la vélocité. C'est une pratique complémentaire que l'équipe peut choisir."],
+[3,"Dans un environnement complexe, sur quoi s'appuient les décisions prospectives ?",["Sur le plan initial du projet","Uniquement sur ce qui s'est déjà passé","Sur les estimations du management","Sur la vélocité théorique"],[1],"Dans un environnement complexe, ce qui va arriver est inconnu : seul ce qui s'est déjà passé peut servir aux décisions prospectives."],
+// 4 Done
+[4,"Qu'est-ce que la Definition of Done ?",["La liste des tâches du Sprint","Une description formelle de l'état de l'Increment quand il atteint les mesures de qualité requises pour le produit","Les critères d'acceptation d'une User Story","Le planning de livraison"],[1],"La DoD est une description formelle de l'état de l'Increment quand il satisfait les mesures de qualité requises pour le produit."],
+[4,"Un élément ne respecte pas la Definition of Done à la fin du Sprint. Que se passe-t-il ?",["Il est présenté à la Sprint Review comme terminé à 90 %","Il ne peut pas être livré ni présenté ; il retourne au Product Backlog pour considération future","Il est automatiquement reporté en tête du Sprint suivant","Le Sprint est prolongé"],[1],"Si un élément ne satisfait pas la DoD, il ne peut pas être livré ni même présenté à la Sprint Review. Il retourne au Product Backlog."],
+[4,"Plusieurs Scrum Teams travaillent sur le même produit. Comment gèrent-elles la Definition of Done ?",["Chaque équipe définit la sienne","Elles définissent ensemble une DoD commune et la respectent","Le Scrum Master le plus expérimenté l'impose","Le PO en définit une par équipe"],[1],"Si plusieurs Scrum Teams travaillent ensemble sur un produit, elles doivent définir mutuellement la même Definition of Done et la respecter."],
+[4,"La Definition of Done fait partie des standards de l'organisation. Que fait la Scrum Team ?",["Elle peut l'ignorer","Elle doit la suivre au minimum","Elle la remplace par la sienne","Elle demande une exemption au PO"],[1],"Si la DoD fait partie des standards de l'organisation, toutes les Scrum Teams doivent la suivre au minimum. Elles peuvent la rendre plus exigeante."],
+[4,"Il n'existe pas de standard d'organisation. Qui crée la Definition of Done ?",["Le Product Owner seul","La Scrum Team","Le Scrum Master seul","Le département qualité"],[1],"Sans standard d'organisation, la Scrum Team doit créer une Definition of Done adaptée au produit."],
+[4,"De quel artefact la Definition of Done est-elle l'engagement ?",["Du Product Backlog","Du Sprint Backlog","De l'Increment","De la Sprint Review"],[2],"Chaque artefact a un engagement : Product Goal pour le Product Backlog, Sprint Goal pour le Sprint Backlog, Definition of Done pour l'Increment."],
+[4,"À quel moment un Increment « naît-il » ?",["À la Sprint Review","Dès qu'un élément du Product Backlog satisfait la Definition of Done","Au moment du déploiement en production","À la fin du Sprint uniquement"],[1],"Au moment où un élément du Product Backlog satisfait la DoD, un Increment naît. Plusieurs Increments peuvent être créés dans un Sprint."],
+// 5 Stakeholders
+[5,"Les clients et utilisateurs font-ils partie de la Scrum Team ?",["Oui, toujours","Non, ce sont des parties prenantes externes à l'équipe","Oui, s'ils assistent au Daily","Seulement le client principal"],[1],"La Scrum Team comprend le PO, le SM et les Developers. Clients et utilisateurs sont des parties prenantes importantes, mais externes."],
+[5,"À quel événement les parties prenantes clés sont-elles normalement invitées ?",["Le Daily Scrum","La Sprint Retrospective","La Sprint Review","Tous les événements"],[2],"La Sprint Review réunit la Scrum Team et les parties prenantes clés pour inspecter le résultat du Sprint."],
+[5,"En plein Sprint, une partie prenante demande directement à un Developer une nouvelle fonctionnalité. Que doit faire le Developer ?",["L'ajouter au Sprint Backlog immédiatement","Orienter la demande vers le Product Owner","La développer pendant ses heures supplémentaires","La refuser définitivement"],[1],"Le Product Owner gère le Product Backlog. Ceux qui veulent changer le Product Backlog doivent convaincre le Product Owner."],
+[5,"Le directeur général exige une fonctionnalité urgente en milieu de Sprint. Quelle est la meilleure approche ?",["L'ajouter au Sprint sans discussion","Le PO évalue la demande ; le scope du Sprint peut être renégocié avec lui sans mettre en danger le Sprint Goal","Arrêter le Sprint et en démarrer un nouveau","Le Scrum Master refuse au nom de l'équipe"],[1],"Pendant le Sprint, aucun changement ne doit mettre en danger le Sprint Goal. Le PO décide de l'ordre du Product Backlog. S'il juge le Sprint Goal obsolète, il peut annuler le Sprint."],
+[5,"Que faut-il pour que le Product Owner réussisse ?",["Que le Scrum Master valide ses décisions","Que toute l'organisation respecte ses décisions","Qu'un comité approuve le Product Backlog","Qu'il soit le manager des Developers"],[1],"Pour que le PO réussisse, toute l'organisation doit respecter ses décisions, visibles dans le contenu et l'ordre du Product Backlog et dans l'Increment."],
+// 6 Coaching
+[6,"Comment le Scrum Master sert-il l'organisation ? (choisissez 2)",["En guidant, formant et coachant l'organisation dans son adoption de Scrum","En aidant à supprimer les barrières entre les parties prenantes et les Scrum Teams","En évaluant la performance annuelle des Developers","En fixant les objectifs commerciaux du produit"],[0,1],"Le SM guide, forme et coache l'organisation, conseille les implémentations de Scrum et aide à supprimer les barrières entre parties prenantes et Scrum Teams."],
+[6,"Comment le Scrum Guide 2020 décrit-il le Scrum Master ?",["Un chef de projet agile","Un leader authentique au service de la Scrum Team et de l'organisation","Le supérieur hiérarchique des Developers","Un secrétaire de l'équipe"],[1],"Le Guide 2020 décrit les Scrum Masters comme de vrais leaders au service de la Scrum Team et de l'organisation (true leaders who serve)."],
+[6,"L'équipe veut que le Scrum Master règle tous ses conflits internes. Que fait le Scrum Master ?",["Il tranche chaque conflit","Il coache l'équipe pour qu'elle apprenne à les résoudre elle-même","Il escalade au management","Il ignore les conflits"],[1],"Le SM coache les membres en autogestion. Il aide l'équipe à développer sa capacité à résoudre ses conflits."],
+[6,"Le Daily Scrum dépasse souvent 15 minutes à cause de discussions techniques. Que fait le Scrum Master ?",["Il prolonge la timebox à 30 minutes","Il apprend aux Developers à rester dans la timebox et à poursuivre les discussions détaillées après","Il anime lui-même le Daily","Il supprime le Daily"],[1],"Le SM veille à ce que les événements restent dans leur timebox. Les Developers peuvent se réunir juste après pour des discussions détaillées."],
+[6,"Le Scrum Master doit-il retirer lui-même chaque obstacle (impediment) ?",["Oui, c'est sa tâche principale","Non, il provoque leur retrait ; l'équipe traite elle-même ceux qu'elle peut résoudre","Oui, mais seulement les obstacles techniques","Non, c'est le rôle du Product Owner"],[1],"Le Guide dit que le SM provoque le retrait des obstacles au progrès de l'équipe (causing the removal of impediments). Une équipe autogérée résout ce qui est à sa portée."],
+[6,"Comment le Scrum Master sert-il la Scrum Team ? (choisissez 2)",["En l'aidant à se concentrer sur la création d'Increments de grande valeur qui respectent la Definition of Done","En coachant les membres en autogestion et en cross-fonctionnalité","En décidant du Sprint Goal à la place de l'équipe","En validant chaque élément terminé avant la Sprint Review"],[0,1],"Le SM coache l'équipe en autogestion et cross-fonctionnalité, l'aide à se concentrer sur des Increments de valeur respectant la DoD, provoque le retrait des obstacles et veille au bon déroulement des événements."],
+// 7 Empiricism
+[7,"Quels sont les trois piliers de l'empirisme en Scrum ?",["Transparence, inspection, adaptation","Planification, exécution, contrôle","Engagement, focus, courage","Itération, incrément, livraison"],[0],"Le contrôle empirique repose sur trois piliers : transparence, inspection et adaptation."],
+[7,"Que dit l'empirisme ?",["La connaissance vient de l'expérience et les décisions se prennent sur ce qui est observé","Tout doit être planifié dans le détail à l'avance","Les experts savent mieux que l'équipe","Il faut minimiser les inspections"],[0],"L'empirisme affirme que la connaissance vient de l'expérience et que les décisions se prennent sur ce qui est observé."],
+[7,"Qu'apporte le lean thinking à Scrum ?",["Plus de documentation","Réduire le gaspillage et se concentrer sur l'essentiel","Une hiérarchie plus claire","Des Sprints plus longs"],[1],"Le lean thinking réduit le gaspillage et se concentre sur l'essentiel. Scrum repose sur l'empirisme et le lean thinking."],
+[7,"Pourquoi Scrum utilise-t-il une approche itérative et incrémentale ?",["Pour optimiser la prévisibilité et contrôler le risque","Pour produire plus de documentation","Pour supprimer le besoin de planification","Pour éviter les retours des utilisateurs"],[0],"Scrum adopte une approche itérative et incrémentale pour optimiser la prévisibilité et contrôler le risque."],
+[7,"Que devient l'inspection sans transparence ?",["Plus rapide","Trompeuse et source de gaspillage","Inutile mais sans danger","Le seul moyen d'adapter"],[1],"Le Guide indique qu'une inspection sans transparence est trompeuse et source de gaspillage (misleading and wasteful)."],
+[7,"Combien d'événements formels d'inspection et d'adaptation le Sprint contient-il ?",["Deux","Trois","Quatre","Cinq"],[2],"Le Sprint contient quatre événements formels d'inspection et d'adaptation : Sprint Planning, Daily Scrum, Sprint Review et Sprint Retrospective."],
+[7,"Qu'est-ce qui rend l'adaptation plus difficile selon le Scrum Guide ?",["Des Sprints trop courts","Des personnes qui ne sont pas responsabilisées ou pas autogérées","Un Product Backlog trop détaillé","Des parties prenantes trop présentes"],[1],"L'adaptation devient plus difficile quand les personnes impliquées ne sont pas responsabilisées (empowered) ou autogérées."],
+[7,"Quand faut-il procéder à un ajustement ?",["Au prochain Sprint Planning seulement","Dès que possible, quand un écart sort des limites acceptables","À la fin de la release","Quand le management le demande"],[1],"Si un aspect s'écarte des limites acceptables ou si le produit devient inacceptable, il faut ajuster dès que possible pour limiter les écarts."],
+// 8 Artifacts
+[8,"Quels sont les trois artefacts Scrum ?",["Product Backlog, Sprint Backlog, Increment","Product Backlog, Burn-down, Increment","Sprint Backlog, Definition of Done, Vélocité","Product Goal, Sprint Goal, Increment"],[0],"Les trois artefacts sont le Product Backlog, le Sprint Backlog et l'Increment. Product Goal, Sprint Goal et DoD sont leurs engagements."],
+[8,"Quel est l'engagement du Sprint Backlog ?",["Le Product Goal","Le Sprint Goal","La Definition of Done","La vélocité"],[1],"Le Sprint Goal est l'engagement du Sprint Backlog."],
+[8,"Que doit faire la Scrum Team d'un Product Goal avant d'en prendre un autre ?",["Rien, plusieurs Product Goals peuvent coexister","L'atteindre ou l'abandonner","Le faire valider par le Scrum Master","Le diviser en Sprint Goals obligatoirement"],[1],"Le Product Goal est l'objectif à long terme. La Scrum Team doit l'atteindre ou l'abandonner avant de passer au suivant."],
+[8,"De quoi se compose le Sprint Backlog ? (choisissez 2)",["Du Sprint Goal (pourquoi) et des éléments sélectionnés (quoi)","D'un plan d'action pour livrer l'Increment (comment)","De la liste des bugs de production","Du planning de toutes les releases"],[0,1],"Le Sprint Backlog contient le Sprint Goal, les éléments du Product Backlog sélectionnés et un plan d'action pour livrer l'Increment."],
+[8,"Qui peut modifier le Sprint Backlog pendant le Sprint ?",["Le Product Owner","Les Developers","Le Scrum Master","N'importe quel membre de la Scrum Team"],[1],"Le Sprint Backlog est un plan par et pour les Developers. Ils le mettent à jour au fil du Sprint."],
+[8,"Quand le Sprint Goal est-il créé ?",["Au premier Daily Scrum","Pendant le Sprint Planning, avant sa fin","À la Sprint Review précédente","Par le PO avant le Sprint Planning"],[1],"Le Sprint Goal est défini pendant le Sprint Planning puis ajouté au Sprint Backlog. Le PO propose comment augmenter la valeur, toute la Scrum Team collabore pour le définir."],
+[8,"Le travail s'avère différent de ce que les Developers prévoyaient. Que font-ils ?",["Ils changent le Sprint Goal seuls","Ils collaborent avec le PO pour négocier le scope du Sprint Backlog sans affecter le Sprint Goal","Ils annulent le Sprint","Ils prolongent le Sprint"],[1],"Le Sprint Goal laisse de la flexibilité sur le travail exact. Si le travail diffère, les Developers négocient le scope avec le PO sans affecter le Sprint Goal."],
+[8,"Quelle affirmation sur le Product Backlog est vraie ?",["Il est complet dès le premier Sprint","C'est une liste émergente et ordonnée de ce qui est nécessaire pour améliorer le produit","Il est figé pendant une release","Chaque équipe a le sien sur un même produit"],[1],"Le Product Backlog est une liste émergente et ordonnée de ce qui est nécessaire pour améliorer le produit. C'est la source unique du travail de la Scrum Team."],
+[8,"Quelle affirmation sur l'Increment est vraie ?",["Il remplace l'Increment précédent","Il s'ajoute à tous les Increments précédents et doit être vérifié et utilisable","Il n'est utilisable qu'en fin de release","Il peut ne pas respecter la DoD"],[1],"Chaque Increment s'ajoute aux précédents et est vérifié, pour que tous fonctionnent ensemble. Il doit être utilisable pour apporter de la valeur."],
+// 9 Facilitation
+[9,"Qui doit participer au Daily Scrum ?",["Toute la Scrum Team obligatoirement","Les Developers","Le Scrum Master et le PO","Les parties prenantes"],[1],"Le Daily Scrum est un événement de 15 minutes pour les Developers. Le PO ou le SM y participent comme Developers s'ils travaillent sur le Sprint Backlog."],
+[9,"Quel est le rôle du Scrum Master vis-à-vis des événements Scrum ?",["Les animer tous lui-même","Faire en sorte qu'ils aient lieu, qu'ils soient positifs, productifs et tenus dans leur timebox","Y assister comme observateur silencieux","Les remplacer par des rapports écrits"],[1],"Le SM s'assure que tous les événements Scrum ont lieu et sont positifs, productifs et tenus dans leur timebox."],
+[9,"Pendant le Sprint Planning, la Scrum Team peut-elle inviter d'autres personnes ?",["Non, jamais","Oui, pour apporter des conseils","Oui, mais elles décident du Sprint Goal","Seulement le management"],[1],"La Scrum Team peut inviter d'autres personnes au Sprint Planning pour apporter des conseils."],
+[9,"Qui participe à la Sprint Retrospective ?",["Les Developers seulement","Toute la Scrum Team","Le Scrum Master et le management","Les parties prenantes clés"],[1],"La Sprint Retrospective réunit toute la Scrum Team : elle inspecte le dernier Sprint (personnes, interactions, processus, outils, DoD)."],
+[9,"Qu'est-ce qui caractérise une bonne facilitation par le Scrum Master ?",["Il impose les décisions pour gagner du temps","Il aide le groupe à atteindre lui-même l'objectif de l'événement","Il parle le plus longtemps","Il rédige le compte rendu pour le management"],[1],"Faciliter, c'est aider le groupe à atteindre son objectif et à décider, sans imposer de solution."],
+// 10 Values
+[10,"Quelles sont les cinq valeurs Scrum ?",["Engagement, focus, ouverture, respect, courage","Transparence, inspection, adaptation, respect, courage","Qualité, vitesse, coût, valeur, risque","Confiance, honnêteté, rigueur, autonomie, discipline"],[0],"Les cinq valeurs sont commitment, focus, openness, respect et courage."],
+[10,"Que signifie la valeur Courage en Scrum ?",["Travailler tard le soir","Avoir le courage de faire ce qui est juste et de traiter les problèmes difficiles","Ne jamais demander d'aide","Refuser les demandes du PO"],[1],"Les membres de la Scrum Team ont le courage de faire ce qui est juste et de travailler sur des problèmes difficiles."],
+[10,"Que signifie la valeur Focus ?",["Se concentrer sur le travail du Sprint pour progresser au mieux vers les objectifs","Ne parler qu'au Scrum Master","Se concentrer sur sa propre tâche uniquement","Viser la vélocité maximale"],[0],"La Scrum Team se concentre principalement sur le travail du Sprint pour progresser au mieux vers ses objectifs."],
+[10,"Que signifie la valeur Openness ?",["Partager son code en open source","Être ouvert sur le travail et les défis rencontrés","Laisser la porte du bureau ouverte","Accepter toutes les demandes"],[1],"La Scrum Team et les parties prenantes sont ouvertes sur le travail et les défis."],
+[10,"Que signifie la valeur Respect ?",["Obéir au management","Se respecter comme des personnes capables et indépendantes, et être respecté comme tel","Ne jamais contredire un collègue","Respecter le plan initial"],[1],"Les membres se respectent mutuellement comme des personnes capables et indépendantes, et sont respectés comme tels par ceux avec qui ils travaillent."],
+[10,"Que se passe-t-il quand la Scrum Team incarne les valeurs Scrum ?",["Les piliers empiriques prennent vie et la confiance se construit","Le Scrum Master devient inutile","Les timeboxes peuvent être ignorées","Le Product Backlog se gère seul"],[0],"Quand les valeurs sont incarnées, les piliers transparence, inspection et adaptation prennent vie et construisent la confiance."],
+// 11 PB Management
+[11,"De quoi le Product Owner est-il accountable dans la gestion du Product Backlog ? (choisissez 2)",["Développer et communiquer explicitement le Product Goal","Ordonner les éléments du Product Backlog","Estimer la taille de chaque élément à la place des Developers","Assigner les éléments aux Developers"],[0,1],"Le PO développe et communique le Product Goal, crée et communique les éléments, les ordonne et veille à ce que le Product Backlog soit transparent et compris. La taille est l'affaire des Developers."],
+[11,"Qu'est-ce que le Product Backlog refinement ?",["Un événement Scrum hebdomadaire","L'activité continue de décomposer et préciser les éléments pour ajouter description, ordre et taille","La revue de code","Le nettoyage des bugs"],[1],"Le refinement consiste à décomposer et préciser les éléments du Product Backlog. C'est une activité continue, pas un événement."],
+[11,"Qui est responsable du dimensionnement (sizing) des éléments du Product Backlog ?",["Le Product Owner","Les Developers qui feront le travail","Le Scrum Master","Les parties prenantes"],[1],"Les Developers qui feront le travail sont responsables du dimensionnement. Le PO peut les influencer en les aidant à comprendre et à arbitrer."],
+[11,"Quels éléments sont considérés comme prêts à être sélectionnés au Sprint Planning ?",["Ceux qui ont une estimation en jours","Ceux qui peuvent être terminés par la Scrum Team en un Sprint","Ceux validés par un comité","Ceux qui ont une maquette"],[1],"Les éléments qui peuvent être terminés en un Sprint sont jugés prêts à être sélectionnés lors du Sprint Planning."],
+[11,"Le Product Owner peut-il déléguer la gestion du Product Backlog aux Developers ?",["Non, jamais","Oui, mais il reste accountable","Oui, et il n'en est plus responsable","Seulement au Scrum Master"],[1],"Le PO peut faire ce travail ou le déléguer à d'autres. Dans tous les cas, il reste accountable."],
+[11,"Le refinement prend-il une part fixe de la capacité du Sprint ?",["Oui, 10 % maximum","Non, le Scrum Guide 2020 ne fixe aucun pourcentage","Oui, une demi-journée par semaine","Oui, 20 % exactement"],[1],"Le Guide 2020 a supprimé la référence aux 10 % de capacité. L'équipe décide comment mener cette activité continue."],
+// 12 Product Value
+[12,"Comment le Scrum Guide 2020 définit-il un produit ?",["Uniquement un logiciel","Un véhicule pour délivrer de la valeur, avec une frontière claire, des parties prenantes connues et des utilisateurs bien définis","Un projet avec un budget fixe","Une liste de fonctionnalités"],[1],"Un produit est un véhicule pour délivrer de la valeur. Il peut être un service, un produit physique ou quelque chose de plus abstrait."],
+[12,"Pourquoi utiliser Scrum selon sa définition 2020 ?",["Pour remplacer la gestion de projet","Pour aider personnes, équipes et organisations à générer de la valeur par des solutions adaptatives à des problèmes complexes","Pour livrer moins cher","Pour standardiser le développement logiciel"],[1],"Scrum est un cadre léger qui aide personnes, équipes et organisations à générer de la valeur grâce à des solutions adaptatives à des problèmes complexes. Il ne se limite pas au logiciel."],
+[12,"Par quoi commence le sujet « pourquoi » du Sprint Planning ?",["Le Scrum Master présente la vélocité","Le Product Owner propose comment le produit pourrait gagner en valeur et en utilité pendant ce Sprint","Les Developers listent leurs congés","Le management fixe l'objectif"],[1],"Le PO propose comment le produit pourrait augmenter sa valeur et son utilité ce Sprint. Toute la Scrum Team définit ensuite le Sprint Goal."],
+[12,"Quel résultat peut produire la Sprint Review ?",["Un Product Backlog ajusté pour saisir de nouvelles opportunités","Une évaluation individuelle des Developers","Une nouvelle Definition of Done imposée","Un contrat signé"],[0],"La Sprint Review peut aboutir à un Product Backlog révisé pour répondre à de nouvelles opportunités."],
+[12,"Qui maximise la valeur résultant du travail de la Scrum Team ?",["Le Scrum Master","Le Product Owner","Les Developers","Les parties prenantes"],[1],"Le Product Owner est accountable de la maximisation de la valeur du produit issue du travail de la Scrum Team."]
+];
+
+const VIDS=[
+["https://www.youtube.com/watch?v=9TFU5bM69wU","Test blanc Certification Scrum Master PSM1 ! Formation !","La Minute Agile · 29 min","Vidéo de référence",1],
+["https://www.youtube.com/watch?v=FCGYrgqHe5I","Certification PSM1 : astuces pour l'obtenir sans formation payante","La Minute Agile Académie","Stratégie d'examen"],
+["https://www.youtube.com/watch?v=B3mQBfg9kdo","PSM 1 : 10 questions et comment déjouer les pièges (épisode 1)","Questions commentées","Pièges"],
+["https://www.youtube.com/watch?v=3qvZT6ecsPI","200 questions et réponses Agile PSM1 (partie 4)","Série de questions-réponses","Entraînement"],
+["https://www.youtube.com/watch?v=rc4EvjPX_HQ","200 Q&A Agile PSM1 Prep (partie 5)","Série de questions-réponses","Entraînement"],
+["https://www.youtube.com/watch?v=OqO1URcMwZA","Scrum expliqué en français : le Scrum Guide 2020 simplement","Notions essentielles pour la certification","Scrum Guide"],
+["https://www.youtube.com/watch?v=3BC6_Ctv2Zs","Scrum Guide 2020 en audio français + interprétation (épisode 1)","Lecture commentée","Scrum Guide"],
+["https://www.youtube.com/playlist?list=PL9Q_Ei1JWJ4f5VcugVY84ipKEOfsPvphG","Playlist « Scrum Guide Français » : tous les épisodes","Lecture intégrale commentée","Scrum Guide"],
+["https://www.youtube.com/watch?v=YI-b1DklTBA","Scrum Guide illustré, épisode 1 : la Scrum Team","Scrum Guide 2020 illustré et commenté","Scrum Team"],
+["https://www.youtube.com/watch?v=rz6atm-chA0","Tout savoir sur le Scrum Guide version 2020","Skills4All","Scrum Guide"],
+["https://www.youtube.com/watch?v=GYS5abCAaTI","PSM 1 Certification Questions : 25 questions difficiles","En anglais, la langue de l'examen","Bonus anglais"]
+];
+
+const CHK=["J'ai lu le Scrum Guide 2020 au moins trois fois, en français et en anglais","J'obtiens 100 % au Scrum Open de Scrum.org plusieurs fois de suite","Je connais par cœur les timeboxes et les trois engagements","Je sais qui est accountable de quoi : PO, SM, Developers, Scrum Team","Je réponds en moins de 45 secondes par question en moyenne","Je maîtrise le vocabulaire anglais officiel (accountable, Increment, Done…)"];
+
+const KEY="psm1-test-blanc-v1";
+let S={exams:[],prac:{},vids:{},chk:{},cur:null};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+const pct=(o,t)=>t?Math.round(o*100/t):0;
+
+/* ---- routing ---- */
+const VIEWS=["accueil","axes","examen","go-no-go","videos","fiche"];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h="accueil";
+VIEWS.forEach(v=>$("v-"+v).hidden=v!==h);
+document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+if(h==="go-no-go")drawGNG();if(h==="axes")drawAxGrid();if(h==="examen")drawEx();window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ---- quiz par axe ---- */
+let curAx=null;
+function axStat(i){const p=S.prac[i]||{};const ids=Object.keys(p);return[ids.filter(k=>p[k]).length,ids.length]}
+function drawAxGrid(){
+$("axgrid").innerHTML=AX.map((a,i)=>{const n=Q.filter(q=>q[0]===i).length;const[o,t]=axStat(i);
+return `<button class="axb${curAx===i?" on":""}" data-ax="${i}"><b>${i+1}. ${a[0]}</b><small>${n} questions · ${a[1]} à l'examen · ${t?pct(o,t)+" % ("+o+"/"+t+")":"pas commencé"}</small><div class="bar"><i style="width:${t?pct(o,n):0}%"></i></div></button>`}).join("")}
+function drawAxQ(i){curAx=i;drawAxGrid();
+const list=Q.map((q,k)=>[q,k]).filter(([q])=>q[0]===i);
+$("axq").innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">${AX[i][0]}</h3><button class="btn alt" id="axreset">Réinitialiser cet axe</button></div>`+
+list.map(([q,k],n)=>{const multi=q[3].length>1;return `<div class="qc" data-k="${k}"><div class="meta">Question ${n+1} / ${list.length}${multi?" · plusieurs réponses":""}</div><p class="q">${q[1]}</p>${q[2].map((o,j)=>`<label class="opt"><input type="${multi?"checkbox":"radio"}" name="p${k}" value="${j}">${o}</label>`).join("")}<div class="row" style="margin-top:10px"><button class="btn" data-val="${k}">Valider</button></div><div class="fb"></div></div>`}).join("");
+$("axq").scrollIntoView({behavior:"smooth",block:"start"})}
+$("axgrid").addEventListener("click",e=>{const b=e.target.closest("[data-ax]");if(b)drawAxQ(+b.dataset.ax)});
+$("axq").addEventListener("click",e=>{
+if(e.target.id==="axreset"){delete S.prac[curAx];save();drawAxQ(curAx);return}
+const b=e.target.closest("[data-val]");if(!b)return;const k=+b.dataset.val,q=Q[k],box=b.closest(".qc");
+const sel=[...box.querySelectorAll("input:checked")].map(x=>+x.value);if(!sel.length)return;
+const ok=same(sel,q[3]);S.prac[q[0]]=S.prac[q[0]]||{};if(!(k in S.prac[q[0]]))S.prac[q[0]][k]=ok;save();
+box.querySelectorAll(".opt").forEach((l,j)=>{l.classList.toggle("good",q[3].includes(j));l.classList.toggle("wrong",sel.includes(j)&&!q[3].includes(j))});
+box.querySelector(".fb").innerHTML=`<div class="exp"><b class="${ok?"v-ok":"v-ko"}">${ok?"Bonne réponse.":"Pas tout à fait."}</b> ${q[4]}</div>`;drawAxGrid()});
+
+/* ---- examen ---- */
+let tick=null;
+function newExam(){const ids=[];AX.forEach((a,i)=>{ids.push(...shuf(Q.map((q,k)=>[q,k]).filter(([q])=>q[0]===i).map(x=>x[1])).slice(0,a[1]))});
+S.cur={ids:shuf(ids),ord:{},ans:{},flag:{},i:0,start:Date.now()};
+S.cur.ids.forEach(k=>S.cur.ord[k]=shuf(Q[k][2].map((_,j)=>j)));save();drawEx()}
+function left(){return Math.max(0,3600-Math.floor((Date.now()-S.cur.start)/1000))}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function drawEx(){clearInterval(tick);const c=S.cur;
+if(!c){const last=S.exams[S.exams.length-1];
+$("ex").innerHTML=`<div class="intro"><h3>Conditions du jour J</h3><ul><li>80 questions tirées au hasard dans les 92, selon la répartition des 13 axes</li><li>60 minutes, chronomètre visible ; l'examen se termine seul à zéro</li><li>Choix unique et choix multiples (« choisissez 2 ») : une question compte juste si toutes les bonnes réponses sont cochées</li><li>Marquez les questions à revoir, naviguez librement, corrigez avant de terminer</li><li>Correction détaillée et score par axe à la fin ; le résultat alimente le Go/No-Go</li></ul>${last?`<p>Dernier résultat : <b>${last.p} %</b> (${last.o}/80) le ${new Date(last.d).toLocaleDateString("fr-FR")}</p>`:""}<button class="btn co" id="exstart">Commencer l'examen</button></div>`;return}
+if(c.done){drawRes();return}
+const k=c.ids[c.i],q=Q[k],multi=q[3].length>1,a=c.ans[k]||[];
+$("ex").innerHTML=`<div class="exbar"><div>Question <b>${c.i+1}</b> / 80 · ${Object.keys(c.ans).length} répondues</div><div class="timer" id="tm">${fmt(left())}</div><button class="btn co" id="exend">Terminer</button></div>
+<div class="qc"><div class="meta">${AX[q[0]][0]}${multi?" · choisissez "+q[3].length:""}</div><p class="q">${q[1]}</p>${c.ord[k].map(j=>`<label class="opt"><input type="${multi?"checkbox":"radio"}" name="e" value="${j}"${a.includes(j)?" checked":""}>${q[2][j]}</label>`).join("")}
+<div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn alt" id="exprev"${c.i?"":" disabled"}>Précédente</button><button class="btn alt" id="exflag">${c.flag[k]?"Retirer la marque":"Marquer à revoir"}</button><button class="btn" id="exnext">${c.i<79?"Suivante":"Fin des questions"}</button></div></div>
+<div class="pal">${c.ids.map((id,n)=>`<button data-go="${n}" class="${c.ans[id]&&c.ans[id].length?"ans":""}${n===c.i?" cur":""}${c.flag[id]?" flag":""}" aria-label="Question ${n+1}">${n+1}</button>`).join("")}</div>
+<p style="font-size:13px;color:var(--mut)">Vert : répondue · souligné orange : marquée à revoir.</p>`;
+tick=setInterval(()=>{const l=left();const t=$("tm");if(t)t.textContent=fmt(l);if(!l){clearInterval(tick);finish()}},1000)}
+function finish(){const c=S.cur;if(!c||c.done)return;c.done=true;c.end=Date.now();
+let o=0;const ax={};c.ids.forEach(k=>{const q=Q[k];ax[q[0]]=ax[q[0]]||[0,0];ax[q[0]][1]++;if(same(c.ans[k]||[],q[3])){o++;ax[q[0]][0]++}});
+c.res={o,ax};S.exams.push({d:Date.now(),o,p:pct(o,80),ax,t:Math.round((c.end-c.start)/1000)});save();drawEx()}
+function drawRes(){const c=S.cur,r=c.res,p=pct(r.o,80);
+$("ex").innerHTML=`<div class="res"><div class="qc"><div class="meta">Résultat</div><div class="big" style="color:${p>=85?"var(--ok)":"var(--bad)"}">${p} %</div><p>${r.o} bonnes réponses sur 80 · temps : ${fmt(Math.min(3600,Math.round((c.end-c.start)/1000)))}</p><p><b>${p>=90?"Excellent : continuez à confirmer ce niveau.":p>=85?"Au-dessus du seuil, mais sans marge : visez 90 % et plus.":"Sous le seuil de 85 % : retravaillez les axes en rouge."}</b></p><div class="row"><button class="btn co" id="exagain">Nouvel examen</button><a class="btn alt" href="#go-no-go" style="text-decoration:none;display:inline-grid;place-items:center">Voir le Go/No-Go</a></div></div>
+<div class="qc"><div class="meta">Score par axe</div>${AX.map((a,i)=>{const v=r.ax[i]||[0,0],pp=pct(v[0],v[1]);return `<div class="axrow"><span>${a[0]}</span><div class="bar"><i class="${pp<75?"low":""}" style="width:${pp}%"></i></div><span>${v[0]}/${v[1]}</span></div>`}).join("")}</div></div>
+<h3 style="margin-top:26px">Correction détaillée</h3>${c.ids.map((k,n)=>{const q=Q[k],a=c.ans[k]||[],ok=same(a,q[3]);return `<div class="qc"><div class="meta">Question ${n+1} · ${AX[q[0]][0]}</div><p class="q">${q[1]}</p>${c.ord[k].map(j=>`<div class="opt ${q[3].includes(j)?"good":a.includes(j)?"wrong":""}">${a.includes(j)?"☑":"☐"} ${q[2][j]}</div>`).join("")}<div class="exp"><b class="${ok?"v-ok":"v-ko"}">${ok?"Juste.":a.length?"Faux.":"Sans réponse."}</b> ${q[4]}</div></div>`}).join("")}`}
+$("ex").addEventListener("change",e=>{const c=S.cur;if(!c||c.done||e.target.name!=="e")return;const k=c.ids[c.i];c.ans[k]=[...$("ex").querySelectorAll("input[name=e]:checked")].map(x=>+x.value);save();
+const pb=$("ex").querySelector(`[data-go="${c.i}"]`);if(pb)pb.classList.toggle("ans",c.ans[k].length>0)});
+$("ex").addEventListener("click",e=>{const id=e.target.id,c=S.cur;
+if(id==="exstart"||id==="exagain"){newExam();return}
+if(!c)return;
+if(id==="exprev"&&c.i>0){c.i--;save();drawEx()}
+else if(id==="exnext"){if(c.i<79){c.i++;save();drawEx()}else showConfirm()}
+else if(id==="exflag"){const k=c.ids[c.i];c.flag[k]=!c.flag[k];save();drawEx()}
+else if(id==="exend")showConfirm()
+else if(id==="excf"){finish()}
+else if(id==="excancel"){drawEx()}
+else{const g=e.target.closest("[data-go]");if(g){c.i=+g.dataset.go;save();drawEx()}}});
+function showConfirm(){const c=S.cur,n=80-Object.values(c.ans).filter(a=>a.length).length;
+const d=document.createElement("div");d.className="qc";d.style.border="2px solid var(--co)";
+d.innerHTML=`<p class="q">Terminer l'examen maintenant ?</p><p>${n?n+" question(s) sans réponse.":"Toutes les questions ont une réponse."} Temps restant : ${fmt(left())}.</p><div class="row"><button class="btn co" id="excf">Oui, voir mes résultats</button><button class="btn alt" id="excancel">Continuer l'examen</button></div>`;
+$("ex").prepend(d);d.scrollIntoView({behavior:"smooth"})}
+
+/* ---- Go / No-Go ---- */
+function drawGNG(){
+const ex=S.exams,last=ex[ex.length-1],n85=ex.filter(x=>x.p>=85).length;
+const axP=AX.map((a,i)=>{if(last&&last.ax[i])return pct(last.ax[i][0],last.ax[i][1]);const[o,t]=axStat(i);return t?pct(o,t):null});
+const weak=AX.map((a,i)=>[a[0],axP[i]]).filter(x=>x[1]===null||x[1]<75);
+const nv=VIDS.filter(v=>S.vids[v[0]]).length,nc=CHK.filter((c,i)=>S.chk[i]).length;
+const C=[
+[!!last&&last.p>=90,"Dernier examen blanc à 90 % ou plus",last?`Dernier score : ${last.p} %`:"Aucun examen blanc passé"],
+[n85>=2,"Au moins 2 examens blancs à 85 % ou plus",`${n85} examen(s) au-dessus du seuil`],
+[weak.length===0,"Les 13 axes à 75 % ou plus",weak.length?`À retravailler : ${weak.map(w=>w[0]+(w[1]===null?" (pas évalué)":" ("+w[1]+" %)")).join(", ")}`:"Aucun axe faible"],
+[!!last&&last.t<=3600&&Object.keys(last.ax).length>0&&last.o>=68,"Examen terminé dans les 60 minutes avec 68 bonnes réponses ou plus",last?`${last.o}/80 en ${fmt(Math.min(last.t,3600))}`:"—"],
+[nv>=8,"Au moins 8 vidéos sur 11 regardées",`${nv} / 11 vidéos cochées`],
+[nc>=5,"Auto-évaluation : 5 critères sur 6 cochés",`${nc} / 6 cochés`]];
+const ok=C.filter(c=>c[0]).length,core=C[0][0]&&C[1][0]&&C[2][0];
+const v=core&&ok>=5?["go","GO","Vous êtes prêt : réservez votre examen PSM I et passez-le dans les prochains jours, tant que tout est frais."]:(last&&last.p>=85)?["mid","PRESQUE","Vous êtes au seuil, sans marge. Retravaillez les axes faibles et refaites un examen blanc avant de réserver."]:["no","NO-GO","Pas encore. Reprenez les quiz par axe et la vidéo, puis repassez un examen blanc complet."];
+$("gng").innerHTML=`<div class="verdict ${v[0]}"><div class="lab">${v[1]}</div><div><b style="font-size:18px">${ok} critères sur 6 remplis</b><p style="margin:.4em 0 0">${v[2]}</p></div></div>
+<div class="crit">${C.map(c=>`<div><span class="ic ${c[0]?"y":"n"}">${c[0]?"✓":"✕"}</span><span><b>${c[1]}</b><br><span style="color:var(--mut);font-size:14px">${c[2]}</span></span></div>`).join("")}</div>
+<div class="cols"><div><h3>Auto-évaluation</h3><div class="chk">${CHK.map((c,i)=>`<label><input type="checkbox" id="chk${i}" data-chk="${i}"${S.chk[i]?" checked":""}>${c}</label>`).join("")}</div>
+<p style="font-size:14px;color:var(--mut)">Le <a href="https://www.scrum.org/open-assessments/scrum-open" target="_blank" rel="noopener">Scrum Open</a> est le test gratuit et officiel de Scrum.org, en anglais.</p></div>
+<div><h3>Score par axe</h3>${AX.map((a,i)=>{const p=axP[i];return `<div class="axrow"><span>${a[0]}</span><div class="bar"><i class="${p!==null&&p<75?"low":""}" style="width:${p||0}%"></i></div><span>${p===null?"—":p+" %"}</span></div>`}).join("")}
+<p style="font-size:13px;color:var(--mut)">D'après le dernier examen blanc, sinon d'après les quiz par axe.</p>
+<h3 style="margin-top:20px">Historique des examens</h3>${ex.length?`<div class="scroll"><table class="hist"><tr><th>Date</th><th>Score</th><th>Bonnes</th><th>Temps</th></tr>${ex.slice(-8).reverse().map(x=>`<tr><td>${new Date(x.d).toLocaleDateString("fr-FR")}</td><td><b style="color:${x.p>=85?"var(--ok)":"var(--bad)"}">${x.p} %</b></td><td>${x.o}/80</td><td>${fmt(Math.min(x.t,3600))}</td></tr>`).join("")}</table></div>`:"<p>Aucun examen pour l'instant.</p>"}
+<button class="btn alt" id="gngreset" style="margin-top:14px">Effacer toutes mes données</button></div></div>`}
+$("gng").addEventListener("change",e=>{const i=e.target.dataset.chk;if(i!==undefined){S.chk[i]=e.target.checked;save();drawGNG()}});
+$("gng").addEventListener("click",e=>{if(e.target.id!=="gngreset")return;
+if(e.target.dataset.sure){S={exams:[],prac:{},vids:{},chk:{},cur:null};save();drawGNG()}else{e.target.dataset.sure=1;e.target.textContent="Confirmer l'effacement"}});
+
+/* ---- vidéos ---- */
+function drawVids(){$("vgrid").innerHTML=VIDS.map((v,i)=>`<div class="vc${v[4]?" main":""}"><span class="tag">${v[3]}</span><a class="t" href="${v[0]}" target="_blank" rel="noopener">${v[1]}</a><span style="font-size:14px;opacity:.85">${v[2]}</span><label><input type="checkbox" id="vid${i}" data-vid="${i}"${S.vids[v[0]]?" checked":""}>Vue</label></div>`).join("")}
+$("vgrid").addEventListener("change",e=>{const i=e.target.dataset.vid;if(i!==undefined){S.vids[VIDS[i][0]]=e.target.checked;save()}});
+
+addEventListener("claude:export",e=>e.detail.setRows("#axq",Q.map(q=>({Axe:AX[q[0]][0],Question:q[1],Options:q[2].join(" | "),"Bonne(s) réponse(s)":q[3].map(j=>q[2][j]).join(" + "),Explication:q[4]}))));
+
+drawVids();route();
+}
+</script>
+</body>
+</html>
